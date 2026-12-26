@@ -5,141 +5,162 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Oracle NetSuite 線上課程</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@500;600&display=swap');
   :root {
-    --bg: #F8F9FC; --card: #FFFFFF; --border: #E2E8F0;
-    --ink: #0F172A; --muted: #64748B;
-    --indigo: #4338CA; --indigo-soft: #EEF2FF;
-    --teal: #0D9488; --teal-soft: #CCFBF1;
-    --crimson: #E11D48; --crimson-soft: #FFE4E6;
+    --bg: #FAFBFD;
+    --surface: #FFFFFF;
+    --surface-sub: #F1F5F9;
+    --line: #E2E8F0;
+    --line-soft: #EEF2F6;
+    --ink: #0F172A;
+    --muted: #64748B;
+    --accent: #2563EB;
+    --ok: #10B981;
+    --err: #E5484D;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: var(--bg); color: var(--ink);
     font-family: 'Inter', 'Noto Sans TC', -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
   }
 
-  /* Minimal Top Bar */
+  /* Swiss Editorial Top Bar — sharp hairlines, zero shadows, zero bubble pills */
   header {
     position: sticky; top: 0; z-index: 40;
-    background: rgba(255,255,255,0.94); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    height: 62px; padding: 0 28px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    height: 58px; padding: 0 32px;
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
-  .hdr-left { display: flex; align-items: center; gap: 16px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 16px; letter-spacing: -0.01em; }
-  .logo-mark {
-    width: 30px; height: 30px; border-radius: 8px; background: var(--indigo); color: #FFF;
-    display: grid; place-items: center; font-size: 13px; font-weight: 900;
+  .hdr-left { display: flex; align-items: center; gap: 20px; }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 15px; letter-spacing: -0.01em; color: var(--ink);
   }
+  .logo-mark {
+    width: 24px; height: 24px; border-radius: 3px; background: var(--ink); color: #FFF;
+    display: grid; place-items: center; font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+  }
+  .divider-v { width: 1px; height: 18px; background: var(--line); }
   .mod-select {
     appearance: none; -webkit-appearance: none;
-    background: var(--indigo-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234338CA' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center;
-    border: 1.5px solid #C7D2FE; border-radius: 10px;
-    padding: 7px 34px 7px 14px; font-family: inherit;
-    font-size: 14px; font-weight: 800; color: var(--indigo); cursor: pointer;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2314161A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 10px center;
+    border: 1px solid var(--line); border-radius: 4px;
+    padding: 6px 32px 6px 12px; font-family: inherit;
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    transition: border-color 0.15s;
   }
-  .prog { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--muted); }
-  .prog-bar { width: 100px; height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
-  .prog-fill { height: 100%; width: 0%; background: var(--teal); transition: width 0.25s; }
+  .mod-select:hover { border-color: var(--ink); }
 
-  /* Two-column parallel layout: Stage (left) + Curriculum & Quiz List (right) */
+  .prog {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: var(--muted);
+  }
+  .prog-bar { width: 88px; height: 3px; background: var(--line); overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: var(--ink); transition: width 0.25s; }
+
+  /* Two-Column Editorial Grid */
   main {
-    max-width: 1420px; margin: 0 auto; padding: 24px 28px 56px;
-    display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start;
+    max-width: 1400px; margin: 0 auto; padding: 28px 32px 64px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start;
   }
   @media (max-width: 1020px) { main { grid-template-columns: 1fr; } }
 
-  /* Main Stage (Video OR In-Stage Quiz) */
+  /* Main Video / Quiz Stage — crisp 4px micro-radius, 1px hairline, zero heavy shadow */
   .stage-box {
-    background: #0F172A; border-radius: 18px; overflow: hidden;
-    box-shadow: 0 20px 50px rgba(15,23,42,0.12); position: relative;
+    background: #FFFFFF; border-radius: 4px; overflow: hidden;
+    border: 1px solid var(--line);
   }
-  video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; }
+  video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #FFFFFF; }
 
-  /* In-Stage Quiz Panel (replaces video stage cleanly when at a quiz checkpoint!) */
   .quiz-stage {
-    display: none; min-height: 520px; background: #FFFFFF; padding: 36px 40px;
-    border: 1.5px solid var(--border); border-radius: 18px;
+    display: none; min-height: 500px; background: var(--surface); padding: 40px 44px;
   }
-  .stage-box.quiz-mode { background: #FFFFFF; box-shadow: 0 14px 40px rgba(15,23,42,0.07); }
+  .stage-box.quiz-mode { background: var(--surface); }
   .stage-box.quiz-mode video { display: none; }
   .stage-box.quiz-mode .quiz-stage { display: block; }
 
-  .q-kicker { font-size: 13px; font-weight: 800; color: var(--indigo); letter-spacing: 0.08em; margin-bottom: 6px; }
-  .q-heading { font-size: 24px; font-weight: 900; margin-bottom: 24px; }
-  .q-item { margin-bottom: 22px; padding-bottom: 20px; border-bottom: 1px solid #F1F5F9; }
-  .q-item:last-of-type { border-bottom: none; }
-  .q-prompt { font-size: 16px; font-weight: 800; margin-bottom: 12px; color: var(--ink); }
+  .q-kicker {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    color: var(--muted); letter-spacing: 0.1em; margin-bottom: 8px;
+  }
+  .q-heading { font-size: 22px; font-weight: 700; margin-bottom: 28px; letter-spacing: -0.01em; }
+  .q-item { margin-bottom: 26px; padding-bottom: 24px; border-bottom: 1px solid var(--line-soft); }
+  .q-item:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .q-prompt { font-size: 15.5px; font-weight: 600; margin-bottom: 14px; color: var(--ink); }
   .q-opt {
     display: block; width: 100%; text-align: left;
-    padding: 11px 15px; margin-bottom: 8px;
-    border: 1.5px solid var(--border); border-radius: 11px; background: #F8FAFC;
-    font-family: inherit; font-size: 14px; font-weight: 600; color: var(--ink);
-    cursor: pointer; transition: all 0.15s;
+    padding: 12px 16px; margin-bottom: 8px;
+    border: 1px solid var(--line); border-radius: 4px; background: var(--bg);
+    font-family: inherit; font-size: 14px; font-weight: 500; color: var(--ink);
+    cursor: pointer; transition: border-color 0.14s, background 0.14s;
   }
-  .q-opt:hover { border-color: #A5B4FC; background: var(--indigo-soft); }
-  .q-opt.correct { background: var(--teal-soft); border-color: var(--teal); color: #0F766E; }
-  .q-opt.wrong { background: var(--crimson-soft); border-color: var(--crimson); color: #BE123C; }
-  .q-exp { display: none; margin-top: 8px; font-size: 13.5px; color: #334155; background: #F8FAFC; padding: 10px 14px; border-radius: 9px; }
+  .q-opt:hover { border-color: var(--ink); background: var(--surface); }
+  .q-opt.correct { background: #ECF5F2; border-color: var(--ok); color: var(--ok); font-weight: 600; }
+  .q-opt.wrong { background: #FAEEF0; border-color: var(--err); color: var(--err); }
+  .q-exp {
+    display: none; margin-top: 10px; font-size: 13.5px; color: var(--muted);
+    padding: 10px 14px; border-left: 2px solid var(--ink); background: var(--bg);
+  }
 
-  /* Minimal Action Row below stage */
+  /* Minimal Title & Action Row */
   .bar {
-    margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-top: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
   }
-  .unit-title { font-size: 22px; font-weight: 900; letter-spacing: -0.01em; }
+  .unit-title { font-size: 21px; font-weight: 700; letter-spacing: -0.015em; }
   .actions { display: flex; gap: 8px; align-items: center; }
   .btn {
-    border: 1px solid var(--border); background: #FFF; color: var(--ink);
-    border-radius: 10px; padding: 8px 14px; font-family: inherit;
-    font-size: 13px; font-weight: 700; cursor: pointer;
+    border: 1px solid var(--line); background: transparent; color: var(--ink);
+    border-radius: 4px; padding: 7px 14px; font-family: inherit;
+    font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.14s;
   }
-  .btn.primary { background: var(--indigo); border-color: var(--indigo); color: #FFF; }
-  .btn.done { background: var(--teal-soft); border-color: var(--teal); color: #0F766E; }
+  .btn:hover { border-color: var(--ink); background: var(--surface); }
+  .btn.primary { background: var(--ink); border-color: var(--ink); color: #FFF; }
+  .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn.done { color: var(--ok); border-color: var(--ok); background: #ECF5F2; }
 
-  /* Key Takeaways Only (Clean & Minimal) */
-  .points-card {
-    margin-top: 18px; background: var(--card); border: 1px solid var(--border);
-    border-radius: 16px; padding: 20px 24px;
+  /* Chapter Takeaways — pure editorial typography, NO card chrome or colored border stripes */
+  .points-block { margin-top: 22px; }
+  .points-title {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    color: var(--muted); letter-spacing: 0.08em; margin-bottom: 14px;
   }
-  .points-title { font-size: 14px; font-weight: 800; color: var(--muted); margin-bottom: 12px; }
-  .points-list { list-style: none; display: grid; gap: 10px; }
+  .points-list { list-style: none; display: grid; gap: 12px; }
   .points-list li {
-    display: flex; align-items: baseline; gap: 10px;
-    font-size: 15px; font-weight: 600; color: #1E293B; line-height: 1.5;
+    display: grid; grid-template-columns: 24px 1fr; align-items: baseline;
+    font-size: 14.5px; font-weight: 500; color: #262A30; line-height: 1.6;
   }
-  .pt-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--indigo); flex-shrink: 0; }
+  .pt-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
 
-  /* Right Sidebar (Videos + Parallel Quizzes) */
-  aside {
-    position: sticky; top: 82px; background: var(--card);
-    border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  /* Right Sidebar — Flat Editorial Index (ZERO card borders, ZERO colored stripes, ZERO pastel badges) */
+  aside { position: sticky; top: 82px; }
+  .sb-hdr {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+    color: var(--muted); letter-spacing: 0.08em;
+    padding-bottom: 12px; border-bottom: 1px solid var(--ink);
   }
-  .sb-hdr { padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 900; }
   .nav-item {
-    padding: 13px 16px; display: flex; align-items: center; gap: 12px;
-    cursor: pointer; border-left: 3.5px solid transparent; border-bottom: 1px solid #F1F5F9;
-    transition: background 0.14s;
+    padding: 13px 10px; display: flex; align-items: baseline; gap: 12px;
+    cursor: pointer; border-bottom: 1px solid var(--line-soft);
+    transition: background 0.12s;
   }
-  .nav-item:last-child { border-bottom: none; }
-  .nav-item:hover { background: #F8FAFC; }
-  .nav-item.active { background: var(--indigo-soft); border-left-color: var(--indigo); }
+  .nav-item:hover { background: var(--surface-sub); }
+  .nav-item.active { background: var(--surface); }
   .nav-idx {
-    width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #CBD5E1;
-    display: grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--muted); flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
+    color: var(--muted); width: 22px; flex-shrink: 0;
   }
-  .nav-item.done .nav-idx { background: var(--teal); border-color: var(--teal); color: #FFF; }
-  .nav-item.quiz-row .nav-idx { border-color: #A5B4FC; color: var(--indigo); background: #EEF2FF; }
-  .nav-item.quiz-row.done .nav-idx { background: var(--teal); border-color: var(--teal); color: #FFF; }
-  .nav-name { font-size: 14px; font-weight: 700; color: var(--ink); flex: 1; line-height: 1.35; }
-  .pill {
-    font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; flex-shrink: 0;
+  .nav-item.active .nav-idx { color: var(--ink); }
+  .nav-item.done .nav-idx { color: var(--ok); }
+  .nav-name { font-size: 14px; font-weight: 500; color: #363B44; flex: 1; line-height: 1.4; }
+  .nav-item.active .nav-name { font-weight: 700; color: var(--ink); }
+  .nav-meta {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted);
+    flex-shrink: 0;
   }
-  .pill.drama { background: #FEF3C7; color: #B45309; }
-  .pill.ui { background: #E0E7FF; color: #3730A3; }
-  .pill.quiz { background: #CCFBF1; color: #0F766E; }
 </style>
 </head>
 <body>
@@ -147,6 +168,7 @@
 <header>
   <div class="hdr-left">
     <div class="logo"><div class="logo-mark">NS</div><span>Oracle NetSuite</span></div>
+    <div class="divider-v"></div>
     <select id="mod-select" class="mod-select" aria-label="切換課程模組">
       <option value="M0">Module 0 · 平台基礎</option>
       <option value="M1">Module 1 · 銷售模組</option>
@@ -176,14 +198,14 @@
       </div>
     </div>
 
-    <div class="points-card" id="points-card">
-      <div class="points-title">本章節重點</div>
+    <div class="points-block" id="points-block">
+      <div class="points-title">CHAPTER SUMMARY · 本章節重點</div>
       <ul class="points-list" id="points-list"></ul>
     </div>
   </section>
 
   <aside>
-    <div class="sb-hdr" id="sb-hdr">章節與測驗</div>
+    <div class="sb-hdr">CURRICULUM · 章節與測驗</div>
     <div id="nav-list"></div>
   </aside>
 </main>
@@ -191,15 +213,14 @@
 <script>
 const MODULES = {
   M0: {
-    name: 'Module 0 · 平台基礎',
     items: [
       { type:'video', id:'M0-1', title:'平台核心與彈性模組架構', file:'videos/M0-1_Platform_Core_and_Modules.mp4',
         points:['業務、倉儲、財務共用單一底層資料庫，並可彈性擴充製造、採購與專案模組。','訂單成立瞬間各部門即時同步，免除人工跨表彙整。'] },
       { type:'video', id:'M0-2', title:'貨物六大狀態與物流過帳', file:'videos/M0-2_Inventory_States_and_Logistics.mp4',
         points:['可用庫存 (Available) ＝ 現有扣除已承諾，才是業務能接新單的真實數量。','揀貨與包裝僅追蹤進度，標記「已出貨」才正式扣庫存並認列銷貨成本。'] },
-      { type:'video', id:'M0-3', title:'角色儀表板與例外管理', tag:'實境短劇', tagCls:'drama', file:'videos/M0-3_Role_Dashboards_and_Reminders.mp4',
+      { type:'video', id:'M0-3', title:'角色儀表板與例外管理', meta:'實境', file:'videos/M0-3_Role_Dashboards_and_Reminders.mp4',
         points:['系統依登入角色自動呈現對應首頁，業務、倉儲、主管各看所需。','提醒方塊主動亮出異常與待核准項目，實現例外管理。'] },
-      { type:'quiz', id:'M0-Q1', title:'隨堂測驗（一）概念與庫存狀態',
+      { type:'quiz', id:'M0-Q1', title:'隨堂測驗（一）概念與庫存狀態', meta:'測驗',
         questions:[
           { q:'倉庫現有 100 件、其中 30 件已被既有訂單承諾保留，業務最多還能接多少件新單？',
             opts:['100 件（看現有庫存）','70 件（看可用庫存 Available）','30 件（看已承諾）'], ans:1,
@@ -208,13 +229,13 @@ const MODULES = {
             opts:['已揀貨 (Picked)','已包裝 (Packed)','已出貨 (Shipped)'], ans:2,
             exp:'正確！已揀貨與已包裝皆屬非過帳追蹤，直到標記已出貨才正式過帳扣庫存。' }
         ] },
-      { type:'video', id:'M0-4', title:'單據稽核與跨國合併帳本', tag:'實境短劇', tagCls:'drama', file:'videos/M0-4_Audit_Trail_and_OneWorld.mp4',
+      { type:'video', id:'M0-4', title:'單據稽核與跨國合併帳本', meta:'實境', file:'videos/M0-4_Audit_Trail_and_OneWorld.mp4',
         points:['系統備註完整保留「誰、何時、舊值改為新值」，不可竄改覆蓋。','OneWorld 支援各國子公司獨立幣別與稅制，總部隨時一鍵合併報表。'] },
-      { type:'video', id:'M0-5', title:'真實介面導覽與全域搜尋', tag:'真實 UI', tagCls:'ui', file:'videos/M0-5_Navigation_and_Global_Search.mp4',
+      { type:'video', id:'M0-5', title:'真實介面導覽與全域搜尋', meta:'UI', file:'videos/M0-5_Navigation_and_Global_Search.mp4',
         points:['全域搜尋列支援快捷前綴與 % 萬用字元，一秒直達任何單據或頁面。','常用功能可釘選個人捷徑列，搭配右上角角色即時切換視角。'] },
-      { type:'video', id:'M0-6', title:'報表下展與四大設定紅線', tag:'真實 UI', tagCls:'ui', file:'videos/M0-6_Reports_and_Four_Red_Lines.mp4',
+      { type:'video', id:'M0-6', title:'報表下展與四大設定紅線', meta:'UI', file:'videos/M0-6_Reports_and_Four_Red_Lines.mp4',
         points:['內建報表點擊數字即可一路下展至最底層原始交易單據。','項目類型、已存交易幣別、已關帳期間與子公司架構建立前務必審慎確認。'] },
-      { type:'quiz', id:'M0-Q2', title:'隨堂測驗（二）稽核與操作防線',
+      { type:'quiz', id:'M0-Q2', title:'隨堂測驗（二）稽核與操作防線', meta:'測驗',
         questions:[
           { q:'要查出是誰把訂單交期從 11/10 改成 11/18，應該點開單據哪個區塊？',
             opts:['項目明細','系統資訊 > 系統備註 (System Notes)','通訊紀錄'], ans:1,
@@ -226,27 +247,26 @@ const MODULES = {
     ]
   },
   M1: {
-    name: 'Module 1 · 銷售模組',
     items: [
       { type:'video', id:'M1-1', title:'銷售 11 流程與四大核心機制', file:'videos/M1-1_Sales_Chain_and_Core_Rules.mp4',
         points:['2 大主檔（項目、客戶）→ 6 站正向主鏈 → 3 站售後閉環，全程資料一鍵繼承。','支援四層彈性定價與出貨開票解耦，報價與訂單皆不影響總帳。'] },
-      { type:'video', id:'M1-2', title:'雙主檔與估價單實機操作', tag:'真實 UI', tagCls:'ui', file:'videos/M1-2_Items_Customers_and_Estimates_UI.mp4',
+      { type:'video', id:'M1-2', title:'雙主檔與估價單實機操作', meta:'UI', file:'videos/M1-2_Items_Customers_and_Estimates_UI.mp4',
         points:['PP-01 項目類型存檔即鎖定，集團共用記得勾選包含子公司。','SA-02 估價單自動套用定價並試算預估毛利，確認後一鍵轉銷售訂單。'] },
-      { type:'video', id:'M1-3', title:'5 萬標準順流與訂金自動沖銷', tag:'實境短劇', tagCls:'drama', file:'videos/M1-3_Order_Deposit_and_Auto_Offset.mp4',
+      { type:'video', id:'M1-3', title:'5 萬標準順流與訂金自動沖銷', meta:'實境', file:'videos/M1-3_Order_Deposit_and_Auto_Offset.mp4',
         points:['預收訂金掛入負債「未存資金」，不會出現在應收帳齡報表。','發票核准瞬間自動沖銷 10,000 訂金，到期應付直接變為 40,000。'] },
-      { type:'quiz', id:'M1-Q1', title:'隨堂測驗（一）主檔與預收訂金',
+      { type:'quiz', id:'M1-Q1', title:'隨堂測驗（一）主檔與預收訂金', meta:'測驗',
         questions:[
           { q:'訂單總額 50,000 已收 10,000 訂金，開立發票核准後系統會怎麼處理？',
             opts:['需人工改金額為 40,000','系統自動沖銷訂金，應付自動變 40,000，且訂金不進 AR 帳齡表','自動退回客戶帳戶'], ans:1,
             exp:'正確！發票核准自動沖銷預收訂金，且預收訂金需查專屬訂金報表，不在 AR 帳齡中顯示。' }
         ] },
-      { type:'video', id:'M1-4', title:'退貨品檢分流、純折讓與退款', tag:'實境短劇', tagCls:'drama', file:'videos/M1-4_Returns_Allowances_and_Refunds.mp4',
+      { type:'video', id:'M1-4', title:'退貨品檢分流、純折讓與退款', meta:'實境', file:'videos/M1-4_Returns_Allowances_and_Refunds.mp4',
         points:['實體退貨收貨依品檢決定勾選 Restock（回庫存）或取消勾選（核銷費用）。','不退貨純折讓務必移除原料號改選 Sales Allowances，避免誤加庫存。'] },
-      { type:'video', id:'M1-5', title:'交貨三狀態與一／兩步收款內控', tag:'真實 UI', tagCls:'ui', file:'videos/M1-5_Fulfillment_and_Payment_Controls_UI.mp4',
+      { type:'video', id:'M1-5', title:'交貨三狀態與一／兩步收款內控', meta:'UI', file:'videos/M1-5_Fulfillment_and_Payment_Controls_UI.mp4',
         points:['一步驟收款可將銀行手續費填入「採用的折扣」自動入費用科目。','兩步驟收款由出納先做存款，會計勾選沖銷不再重複產生總帳。'] },
-      { type:'video', id:'M1-6', title:'五大銷售報表與四大不可逆紅線', tag:'真實 UI', tagCls:'ui', file:'videos/M1-6_Sales_Reports_and_Governance.mp4',
+      { type:'video', id:'M1-6', title:'五大銷售報表與四大不可逆紅線', meta:'UI', file:'videos/M1-6_Sales_Reports_and_Governance.mp4',
         points:['未結訂單與客戶獲利等報表支援即時下展明細與定時排程寄信。','落實類型與幣別鎖定確認、純折讓換項目、異動全留系統備註。'] },
-      { type:'quiz', id:'M1-Q2', title:'隨堂測驗（二）折讓與收款內控',
+      { type:'quiz', id:'M1-Q2', title:'隨堂測驗（二）折讓與收款內控', meta:'測驗',
         questions:[
           { q:'客戶不退貨只折讓 10,000，會計開立貸方單時最關鍵的動作是？',
             opts:['先叫倉庫收貨','移除原實體料號，改選 Sales Allowances 銷售折讓項目','刪除原發票重開'], ans:1,
@@ -261,8 +281,7 @@ const MODULES = {
 
 const STORE_KEY = 'ns_v2_done';
 let doneSet = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
-let curMod = 'M0';
-let curIdx = 0;
+let curMod = 'M0', curIdx = 0;
 
 const modSel = document.getElementById('mod-select');
 const player = document.getElementById('player');
@@ -280,11 +299,9 @@ function renderNav() {
     const isDone = doneSet.has(it.id);
     if (isDone) doneCount++;
     const row = document.createElement('div');
-    row.className = 'nav-item' + (idx === curIdx ? ' active' : '') + (isDone ? ' done' : '') + (it.type === 'quiz' ? ' quiz-row' : '');
-    const badge = it.type === 'quiz'
-      ? '<span class="pill quiz">測驗</span>'
-      : (it.tag ? `<span class="pill ${it.tagCls}">${it.tag}</span>` : '');
-    row.innerHTML = `<div class="nav-idx">${isDone ? '✓' : (it.type === 'quiz' ? 'Q' : idx + 1)}</div><div class="nav-name">${it.title}</div>${badge}`;
+    row.className = 'nav-item' + (idx === curIdx ? ' active' : '') + (isDone ? ' done' : '');
+    const code = isDone ? '✓' : (it.type === 'quiz' ? 'Q' : String(idx + 1).padStart(2, '0'));
+    row.innerHTML = `<span class="nav-idx">${code}</span><span class="nav-name">${it.title}</span><span class="nav-meta">${it.meta || ''}</span>`;
     row.onclick = () => selectItem(idx, true);
     list.appendChild(row);
   });
@@ -301,13 +318,13 @@ function selectItem(idx, autoplay=false) {
   curIdx = idx;
   const it = getItems()[idx];
   document.getElementById('unit-title').textContent = it.title;
-  const ptsCard = document.getElementById('points-card');
+  const ptsBlock = document.getElementById('points-block');
   const ptsList = document.getElementById('points-list');
 
   if (it.type === 'quiz') {
     player.pause();
     stageBox.classList.add('quiz-mode');
-    ptsCard.style.display = 'none';
+    ptsBlock.style.display = 'none';
     quizStage.innerHTML = `<div class="q-kicker">CHECKPOINT QUIZ</div><div class="q-heading">${it.title}</div>`;
     let answeredCorrect = new Set();
     it.questions.forEach((qObj, qi) => {
@@ -336,8 +353,9 @@ function selectItem(idx, autoplay=false) {
     });
   } else {
     stageBox.classList.remove('quiz-mode');
-    ptsCard.style.display = 'block';
-    ptsList.innerHTML = it.points.map(p => `<li><span class="pt-dot"></span><span>${p}</span></li>`).join('');
+    ptsBlock.style.display = 'block';
+    ptsList.innerHTML = it.points.map((p, i) => `<li><span class="pt-num">0${i+1}</span><span>${p}</span></li>`).join('');
+    player.poster = `posters/${it.id}.jpg`;
     player.src = it.file;
     player.playbackRate = parseFloat(document.getElementById('speed').value);
     if (autoplay) player.play().catch(()=>{});

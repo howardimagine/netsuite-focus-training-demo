@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oracle NetSuite 線上課程</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap');
+  :root {
+    --bg: #F8F9FC; --card: #FFFFFF; --border: #E2E8F0;
+    --ink: #0F172A; --muted: #64748B;
+    --indigo: #4338CA; --indigo-soft: #EEF2FF;
+    --teal: #0D9488; --teal-soft: #CCFBF1;
+    --crimson: #E11D48; --crimson-soft: #FFE4E6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'Inter', 'Noto Sans TC', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Minimal Top Bar */
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,0.94); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    height: 62px; padding: 0 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .hdr-left { display: flex; align-items: center; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 16px; letter-spacing: -0.01em; }
+  .logo-mark {
+    width: 30px; height: 30px; border-radius: 8px; background: var(--indigo); color: #FFF;
+    display: grid; place-items: center; font-size: 13px; font-weight: 900;
+  }
+  .mod-select {
+    appearance: none; -webkit-appearance: none;
+    background: var(--indigo-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%234338CA' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center;
+    border: 1.5px solid #C7D2FE; border-radius: 10px;
+    padding: 7px 34px 7px 14px; font-family: inherit;
+    font-size: 14px; font-weight: 800; color: var(--indigo); cursor: pointer;
+  }
+  .prog { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .prog-bar { width: 100px; height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: var(--teal); transition: width 0.25s; }
+
+  /* Two-column parallel layout: Stage (left) + Curriculum & Quiz List (right) */
+  main {
+    max-width: 1420px; margin: 0 auto; padding: 24px 28px 56px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start;
+  }
+  @media (max-width: 1020px) { main { grid-template-columns: 1fr; } }
+
+  /* Main Stage (Video OR In-Stage Quiz) */
+  .stage-box {
+    background: #0F172A; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(15,23,42,0.12); position: relative;
+  }
+  video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; }
+
+  /* In-Stage Quiz Panel (replaces video stage cleanly when at a quiz checkpoint!) */
+  .quiz-stage {
+    display: none; min-height: 520px; background: #FFFFFF; padding: 36px 40px;
+    border: 1.5px solid var(--border); border-radius: 18px;
+  }
+  .stage-box.quiz-mode { background: #FFFFFF; box-shadow: 0 14px 40px rgba(15,23,42,0.07); }
+  .stage-box.quiz-mode video { display: none; }
+  .stage-box.quiz-mode .quiz-stage { display: block; }
+
+  .q-kicker { font-size: 13px; font-weight: 800; color: var(--indigo); letter-spacing: 0.08em; margin-bottom: 6px; }
+  .q-heading { font-size: 24px; font-weight: 900; margin-bottom: 24px; }
+  .q-item { margin-bottom: 22px; padding-bottom: 20px; border-bottom: 1px solid #F1F5F9; }
+  .q-item:last-of-type { border-bottom: none; }
+  .q-prompt { font-size: 16px; font-weight: 800; margin-bottom: 12px; color: var(--ink); }
+  .q-opt {
+    display: block; width: 100%; text-align: left;
+    padding: 11px 15px; margin-bottom: 8px;
+    border: 1.5px solid var(--border); border-radius: 11px; background: #F8FAFC;
+    font-family: inherit; font-size: 14px; font-weight: 600; color: var(--ink);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .q-opt:hover { border-color: #A5B4FC; background: var(--indigo-soft); }
+  .q-opt.correct { background: var(--teal-soft); border-color: var(--teal); color: #0F766E; }
+  .q-opt.wrong { background: var(--crimson-soft); border-color: var(--crimson); color: #BE123C; }
+  .q-exp { display: none; margin-top: 8px; font-size: 13.5px; color: #334155; background: #F8FAFC; padding: 10px 14px; border-radius: 9px; }
+
+  /* Minimal Action Row below stage */
+  .bar {
+    margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .unit-title { font-size: 22px; font-weight: 900; letter-spacing: -0.01em; }
+  .actions { display: flex; gap: 8px; align-items: center; }
+  .btn {
+    border: 1px solid var(--border); background: #FFF; color: var(--ink);
+    border-radius: 10px; padding: 8px 14px; font-family: inherit;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .btn.primary { background: var(--indigo); border-color: var(--indigo); color: #FFF; }
+  .btn.done { background: var(--teal-soft); border-color: var(--teal); color: #0F766E; }
+
+  /* Key Takeaways Only (Clean & Minimal) */
+  .points-card {
+    margin-top: 18px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px 24px;
+  }
+  .points-title { font-size: 14px; font-weight: 800; color: var(--muted); margin-bottom: 12px; }
+  .points-list { list-style: none; display: grid; gap: 10px; }
+  .points-list li {
+    display: flex; align-items: baseline; gap: 10px;
+    font-size: 15px; font-weight: 600; color: #1E293B; line-height: 1.5;
+  }
+  .pt-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--indigo); flex-shrink: 0; }
+
+  /* Right Sidebar (Videos + Parallel Quizzes) */
+  aside {
+    position: sticky; top: 82px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  }
+  .sb-hdr { padding: 14px 18px; border-bottom: 1px solid var(--border); font-size: 14px; font-weight: 900; }
+  .nav-item {
+    padding: 13px 16px; display: flex; align-items: center; gap: 12px;
+    cursor: pointer; border-left: 3.5px solid transparent; border-bottom: 1px solid #F1F5F9;
+    transition: background 0.14s;
+  }
+  .nav-item:last-child { border-bottom: none; }
+  .nav-item:hover { background: #F8FAFC; }
+  .nav-item.active { background: var(--indigo-soft); border-left-color: var(--indigo); }
+  .nav-idx {
+    width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #CBD5E1;
+    display: grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--muted); flex-shrink: 0;
+  }
+  .nav-item.done .nav-idx { background: var(--teal); border-color: var(--teal); color: #FFF; }
+  .nav-item.quiz-row .nav-idx { border-color: #A5B4FC; color: var(--indigo); background: #EEF2FF; }
+  .nav-item.quiz-row.done .nav-idx { background: var(--teal); border-color: var(--teal); color: #FFF; }
+  .nav-name { font-size: 14px; font-weight: 700; color: var(--ink); flex: 1; line-height: 1.35; }
+  .pill {
+    font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; flex-shrink: 0;
+  }
+  .pill.drama { background: #FEF3C7; color: #B45309; }
+  .pill.ui { background: #E0E7FF; color: #3730A3; }
+  .pill.quiz { background: #CCFBF1; color: #0F766E; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-left">
+    <div class="logo"><div class="logo-mark">NS</div><span>Oracle NetSuite</span></div>
+    <select id="mod-select" class="mod-select" aria-label="切換課程模組">
+      <option value="M0">Module 0 · 平台基礎</option>
+      <option value="M1">Module 1 · 銷售模組</option>
+    </select>
+  </div>
+  <div class="prog">
+    <span id="prog-text">0 / 8</span>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="stage-box" id="stage-box">
+      <video id="player" controls playsinline preload="metadata"></video>
+      <div class="quiz-stage" id="quiz-stage"></div>
+    </div>
+
+    <div class="bar">
+      <div class="unit-title" id="unit-title"></div>
+      <div class="actions">
+        <select id="speed" class="btn" title="播放速度">
+          <option value="1">1.0x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option>
+        </select>
+        <button class="btn" id="done-btn">標記完成</button>
+        <button class="btn primary" id="next-btn">下一個 →</button>
+      </div>
+    </div>
+
+    <div class="points-card" id="points-card">
+      <div class="points-title">本章節重點</div>
+      <ul class="points-list" id="points-list"></ul>
+    </div>
+  </section>
+
+  <aside>
+    <div class="sb-hdr" id="sb-hdr">章節與測驗</div>
+    <div id="nav-list"></div>
+  </aside>
+</main>
+
+<script>
+const MODULES = {
+  M0: {
+    name: 'Module 0 · 平台基礎',
+    items: [
+      { type:'video', id:'M0-1', title:'平台核心與彈性模組架構', file:'videos/M0-1_Platform_Core_and_Modules.mp4',
+        points:['業務、倉儲、財務共用單一底層資料庫，並可彈性擴充製造、採購與專案模組。','訂單成立瞬間各部門即時同步，免除人工跨表彙整。'] },
+      { type:'video', id:'M0-2', title:'貨物六大狀態與物流過帳', file:'videos/M0-2_Inventory_States_and_Logistics.mp4',
+        points:['可用庫存 (Available) ＝ 現有扣除已承諾，才是業務能接新單的真實數量。','揀貨與包裝僅追蹤進度，標記「已出貨」才正式扣庫存並認列銷貨成本。'] },
+      { type:'video', id:'M0-3', title:'角色儀表板與例外管理', tag:'實境短劇', tagCls:'drama', file:'videos/M0-3_Role_Dashboards_and_Reminders.mp4',
+        points:['系統依登入角色自動呈現對應首頁，業務、倉儲、主管各看所需。','提醒方塊主動亮出異常與待核准項目，實現例外管理。'] },
+      { type:'quiz', id:'M0-Q1', title:'隨堂測驗（一）概念與庫存狀態',
+        questions:[
+          { q:'倉庫現有 100 件、其中 30 件已被既有訂單承諾保留，業務最多還能接多少件新單？',
+            opts:['100 件（看現有庫存）','70 件（看可用庫存 Available）','30 件（看已承諾）'], ans:1,
+            exp:'正確！可用庫存 (Available) 扣除已承諾保留量後才是真正可接新單的數量。' },
+          { q:'倉庫操作交貨單時，哪一個狀態按下存檔才會正式扣減庫存並過帳？',
+            opts:['已揀貨 (Picked)','已包裝 (Packed)','已出貨 (Shipped)'], ans:2,
+            exp:'正確！已揀貨與已包裝皆屬非過帳追蹤，直到標記已出貨才正式過帳扣庫存。' }
+        ] },
+      { type:'video', id:'M0-4', title:'單據稽核與跨國合併帳本', tag:'實境短劇', tagCls:'drama', file:'videos/M0-4_Audit_Trail_and_OneWorld.mp4',
+        points:['系統備註完整保留「誰、何時、舊值改為新值」，不可竄改覆蓋。','OneWorld 支援各國子公司獨立幣別與稅制，總部隨時一鍵合併報表。'] },
+      { type:'video', id:'M0-5', title:'真實介面導覽與全域搜尋', tag:'真實 UI', tagCls:'ui', file:'videos/M0-5_Navigation_and_Global_Search.mp4',
+        points:['全域搜尋列支援快捷前綴與 % 萬用字元，一秒直達任何單據或頁面。','常用功能可釘選個人捷徑列，搭配右上角角色即時切換視角。'] },
+      { type:'video', id:'M0-6', title:'報表下展與四大設定紅線', tag:'真實 UI', tagCls:'ui', file:'videos/M0-6_Reports_and_Four_Red_Lines.mp4',
+        points:['內建報表點擊數字即可一路下展至最底層原始交易單據。','項目類型、已存交易幣別、已關帳期間與子公司架構建立前務必審慎確認。'] },
+      { type:'quiz', id:'M0-Q2', title:'隨堂測驗（二）稽核與操作防線',
+        questions:[
+          { q:'要查出是誰把訂單交期從 11/10 改成 11/18，應該點開單據哪個區塊？',
+            opts:['項目明細','系統資訊 > 系統備註 (System Notes)','通訊紀錄'], ans:1,
+            exp:'正確！系統備註自動留存不可竄改的修改人、時間與舊值／新值。' },
+          { q:'下列哪一項一旦存過交易紀錄就無法直接修改？',
+            opts:['客戶收貨地址','交易幣別與項目類型','報表排程時間'], ans:1,
+            exp:'正確！項目類型建立即鎖定，交易幣別存過交易即鎖定。' }
+        ] }
+    ]
+  },
+  M1: {
+    name: 'Module 1 · 銷售模組',
+    items: [
+      { type:'video', id:'M1-1', title:'銷售 11 流程與四大核心機制', file:'videos/M1-1_Sales_Chain_and_Core_Rules.mp4',
+        points:['2 大主檔（項目、客戶）→ 6 站正向主鏈 → 3 站售後閉環，全程資料一鍵繼承。','支援四層彈性定價與出貨開票解耦，報價與訂單皆不影響總帳。'] },
+      { type:'video', id:'M1-2', title:'雙主檔與估價單實機操作', tag:'真實 UI', tagCls:'ui', file:'videos/M1-2_Items_Customers_and_Estimates_UI.mp4',
+        points:['PP-01 項目類型存檔即鎖定，集團共用記得勾選包含子公司。','SA-02 估價單自動套用定價並試算預估毛利，確認後一鍵轉銷售訂單。'] },
+      { type:'video', id:'M1-3', title:'5 萬標準順流與訂金自動沖銷', tag:'實境短劇', tagCls:'drama', file:'videos/M1-3_Order_Deposit_and_Auto_Offset.mp4',
+        points:['預收訂金掛入負債「未存資金」，不會出現在應收帳齡報表。','發票核准瞬間自動沖銷 10,000 訂金，到期應付直接變為 40,000。'] },
+      { type:'quiz', id:'M1-Q1', title:'隨堂測驗（一）主檔與預收訂金',
+        questions:[
+          { q:'訂單總額 50,000 已收 10,000 訂金，開立發票核准後系統會怎麼處理？',
+            opts:['需人工改金額為 40,000','系統自動沖銷訂金，應付自動變 40,000，且訂金不進 AR 帳齡表','自動退回客戶帳戶'], ans:1,
+            exp:'正確！發票核准自動沖銷預收訂金，且預收訂金需查專屬訂金報表，不在 AR 帳齡中顯示。' }
+        ] },
+      { type:'video', id:'M1-4', title:'退貨品檢分流、純折讓與退款', tag:'實境短劇', tagCls:'drama', file:'videos/M1-4_Returns_Allowances_and_Refunds.mp4',
+        points:['實體退貨收貨依品檢決定勾選 Restock（回庫存）或取消勾選（核銷費用）。','不退貨純折讓務必移除原料號改選 Sales Allowances，避免誤加庫存。'] },
+      { type:'video', id:'M1-5', title:'交貨三狀態與一／兩步收款內控', tag:'真實 UI', tagCls:'ui', file:'videos/M1-5_Fulfillment_and_Payment_Controls_UI.mp4',
+        points:['一步驟收款可將銀行手續費填入「採用的折扣」自動入費用科目。','兩步驟收款由出納先做存款，會計勾選沖銷不再重複產生總帳。'] },
+      { type:'video', id:'M1-6', title:'五大銷售報表與四大不可逆紅線', tag:'真實 UI', tagCls:'ui', file:'videos/M1-6_Sales_Reports_and_Governance.mp4',
+        points:['未結訂單與客戶獲利等報表支援即時下展明細與定時排程寄信。','落實類型與幣別鎖定確認、純折讓換項目、異動全留系統備註。'] },
+      { type:'quiz', id:'M1-Q2', title:'隨堂測驗（二）折讓與收款內控',
+        questions:[
+          { q:'客戶不退貨只折讓 10,000，會計開立貸方單時最關鍵的動作是？',
+            opts:['先叫倉庫收貨','移除原實體料號，改選 Sales Allowances 銷售折讓項目','刪除原發票重開'], ans:1,
+            exp:'正確！改選銷售折讓項目才不會讓系統誤把實體商品數量加回帳面庫存。' },
+          { q:'兩步驟收款由出納先存銀行，會計再於貸方勾選沖銷時，會產生新總帳嗎？',
+            opts:['會，再入一次帳','不會，總帳已留存於出納存款單，核銷零重複總帳','會轉成未存資金'], ans:1,
+            exp:'正確！總帳在出納存款時已完成入帳，會計核銷單只負責勾稽沖帳。' }
+        ] }
+    ]
+  }
+};
+
+const STORE_KEY = 'ns_v2_done';
+let doneSet = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
+let curMod = 'M0';
+let curIdx = 0;
+
+const modSel = document.getElementById('mod-select');
+const player = document.getElementById('player');
+const stageBox = document.getElementById('stage-box');
+const quizStage = document.getElementById('quiz-stage');
+
+function getItems() { return MODULES[curMod].items; }
+
+function renderNav() {
+  const list = document.getElementById('nav-list');
+  const items = getItems();
+  list.innerHTML = '';
+  let doneCount = 0;
+  items.forEach((it, idx) => {
+    const isDone = doneSet.has(it.id);
+    if (isDone) doneCount++;
+    const row = document.createElement('div');
+    row.className = 'nav-item' + (idx === curIdx ? ' active' : '') + (isDone ? ' done' : '') + (it.type === 'quiz' ? ' quiz-row' : '');
+    const badge = it.type === 'quiz'
+      ? '<span class="pill quiz">測驗</span>'
+      : (it.tag ? `<span class="pill ${it.tagCls}">${it.tag}</span>` : '');
+    row.innerHTML = `<div class="nav-idx">${isDone ? '✓' : (it.type === 'quiz' ? 'Q' : idx + 1)}</div><div class="nav-name">${it.title}</div>${badge}`;
+    row.onclick = () => selectItem(idx, true);
+    list.appendChild(row);
+  });
+  document.getElementById('prog-text').textContent = `${doneCount} / ${items.length}`;
+  document.getElementById('prog-fill').style.width = `${(doneCount / items.length) * 100}%`;
+
+  const cur = items[curIdx];
+  const dBtn = document.getElementById('done-btn');
+  if (doneSet.has(cur.id)) { dBtn.classList.add('done'); dBtn.textContent = '✓ 已完成'; }
+  else { dBtn.classList.remove('done'); dBtn.textContent = '標記完成'; }
+}
+
+function selectItem(idx, autoplay=false) {
+  curIdx = idx;
+  const it = getItems()[idx];
+  document.getElementById('unit-title').textContent = it.title;
+  const ptsCard = document.getElementById('points-card');
+  const ptsList = document.getElementById('points-list');
+
+  if (it.type === 'quiz') {
+    player.pause();
+    stageBox.classList.add('quiz-mode');
+    ptsCard.style.display = 'none';
+    quizStage.innerHTML = `<div class="q-kicker">CHECKPOINT QUIZ</div><div class="q-heading">${it.title}</div>`;
+    let answeredCorrect = new Set();
+    it.questions.forEach((qObj, qi) => {
+      const box = document.createElement('div'); box.className = 'q-item';
+      box.innerHTML = `<div class="q-prompt">${qi + 1}. ${qObj.q}</div>`;
+      const exp = document.createElement('div'); exp.className = 'q-exp'; exp.textContent = qObj.exp;
+      qObj.opts.forEach((op, oi) => {
+        const b = document.createElement('button'); b.className = 'q-opt'; b.textContent = op;
+        b.onclick = () => {
+          box.querySelectorAll('.q-opt').forEach(x => x.classList.remove('correct','wrong'));
+          const ok = (oi === qObj.ans);
+          b.classList.add(ok ? 'correct' : 'wrong');
+          exp.style.display = 'block';
+          if (ok) {
+            answeredCorrect.add(qi);
+            if (answeredCorrect.size === it.questions.length) {
+              doneSet.add(it.id); localStorage.setItem(STORE_KEY, JSON.stringify([...doneSet]));
+              renderNav();
+            }
+          }
+        };
+        box.appendChild(b);
+      });
+      box.appendChild(exp);
+      quizStage.appendChild(box);
+    });
+  } else {
+    stageBox.classList.remove('quiz-mode');
+    ptsCard.style.display = 'block';
+    ptsList.innerHTML = it.points.map(p => `<li><span class="pt-dot"></span><span>${p}</span></li>`).join('');
+    player.src = it.file;
+    player.playbackRate = parseFloat(document.getElementById('speed').value);
+    if (autoplay) player.play().catch(()=>{});
+  }
+  renderNav();
+}
+
+modSel.onchange = () => { curMod = modSel.value; selectItem(0, false); };
+document.getElementById('speed').onchange = e => { player.playbackRate = parseFloat(e.target.value); };
+document.getElementById('done-btn').onclick = () => {
+  const id = getItems()[curIdx].id;
+  if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
+  localStorage.setItem(STORE_KEY, JSON.stringify([...doneSet]));
+  renderNav();
+};
+document.getElementById('next-btn').onclick = () => {
+  const items = getItems();
+  if (curIdx < items.length - 1) selectItem(curIdx + 1, true);
+  else if (curMod === 'M0') { curMod = 'M1'; modSel.value = 'M1'; selectItem(0, true); }
+};
+player.onended = () => {
+  doneSet.add(getItems()[curIdx].id);
+  localStorage.setItem(STORE_KEY, JSON.stringify([...doneSet]));
+  renderNav();
+  if (curIdx < getItems().length - 1) selectItem(curIdx + 1, true);
+};
+
+selectItem(0, false);
+</script>
+</body>
+</html>

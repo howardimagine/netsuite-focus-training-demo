@@ -3,398 +3,373 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oracle NetSuite 線上課程</title>
+<title>Oracle NetSuite 線上課程 — 標準企業導入培訓</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@500;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;600;700&display=swap');
   :root {
-    --bg: #FAFBFD;
-    --surface: #FFFFFF;
-    --surface-sub: #F1F5F9;
-    --line: #E2E8F0;
-    --line-soft: #EEF2F6;
-    --ink: #0F172A;
-    --muted: #64748B;
-    --accent: #2563EB;
-    --ok: #10B981;
-    --err: #E5484D;
+    --bg: #FFFFFF; --surface: #F8FAFC; --ink: #0F172A; --ink2: #475569; --ink3: #94A3B8;
+    --line: #E2E8F0; --accent: #2563EB; --accent-soft: #EFF6FF; --ok: #10B981; --err: #E5484D;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg); color: var(--ink);
-    font-family: 'Inter', 'Noto Sans TC', -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    line-height: 1.55;
-  }
+  body { background: var(--bg); color: var(--ink); font-family: 'Inter', 'Noto Sans TC', -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
 
-  /* Swiss Editorial Top Bar — sharp hairlines, zero shadows, zero bubble pills */
-  header {
-    position: sticky; top: 0; z-index: 40;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-    height: 58px; padding: 0 32px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  .topbar {
+    position: sticky; top: 0; z-index: 40; height: 60px; background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 28px;
   }
-  .hdr-left { display: flex; align-items: center; gap: 20px; }
-  .logo {
-    display: flex; align-items: center; gap: 10px;
-    font-weight: 700; font-size: 15px; letter-spacing: -0.01em; color: var(--ink);
+  .brand-row { display: flex; align-items: center; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+  .brand-mark {
+    width: 24px; height: 24px; border-radius: 4px; background: var(--ink); color: #FFF;
+    display: grid; place-items: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 800;
   }
-  .logo-mark {
-    width: 24px; height: 24px; border-radius: 3px; background: var(--ink); color: #FFF;
-    display: grid; place-items: center; font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
-  }
-  .divider-v { width: 1px; height: 18px; background: var(--line); }
+  .sep { width: 1px; height: 18px; background: var(--line); }
+
   .mod-select {
-    appearance: none; -webkit-appearance: none;
-    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2314161A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 10px center;
-    border: 1px solid var(--line); border-radius: 4px;
-    padding: 6px 32px 6px 12px; font-family: inherit;
-    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
-    transition: border-color 0.15s;
+    appearance: none; -webkit-appearance: none; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 6px; padding: 7px 34px 7px 12px; font-family: inherit; font-size: 14px; font-weight: 700;
+    color: var(--ink); cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230F172A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 11px center;
   }
-  .mod-select:hover { border-color: var(--ink); }
+  .mod-select:hover { border-color: #CBD5E1; }
 
-  .prog {
-    display: flex; align-items: center; gap: 12px;
-    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: var(--muted);
-  }
-  .prog-bar { width: 88px; height: 3px; background: var(--line); overflow: hidden; }
-  .prog-fill { height: 100%; width: 0%; background: var(--ink); transition: width 0.25s; }
+  .prog-wrap { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--ink2); font-family: 'JetBrains Mono', monospace; }
+  .prog-bar { width: 110px; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .prog-fill { height: 100%; background: var(--accent); width: 0%; transition: width .25s ease; }
 
-  /* Two-Column Editorial Grid */
-  main {
-    max-width: 1400px; margin: 0 auto; padding: 28px 32px 64px;
-    display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start;
+  .shell {
+    max-width: 1400px; margin: 0 auto; padding: 28px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start;
   }
-  @media (max-width: 1020px) { main { grid-template-columns: 1fr; } }
-
-  /* Main Video / Quiz Stage — crisp 4px micro-radius, 1px hairline, zero heavy shadow */
-  .stage-box {
-    background: #FFFFFF; border-radius: 4px; overflow: hidden;
-    border: 1px solid var(--line);
+  .stage-wrap {
+    width: 100%; aspect-ratio: 16 / 9; background: #FAFBFD;
+    border-radius: 6px; border: 1px solid var(--line); overflow: hidden;
   }
-  video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #FFFFFF; }
+  video { width: 100%; height: 100%; display: block; background: #FAFBFD; }
 
   .quiz-stage {
-    display: none; min-height: 500px; background: var(--surface); padding: 40px 44px;
+    width: 100%; min-height: 510px; background: var(--bg);
+    border-radius: 6px; border: 1px solid var(--line); padding: 36px 40px;
+    display: none; flex-direction: column; justify-content: space-between; gap: 22px;
   }
-  .stage-box.quiz-mode { background: var(--surface); }
-  .stage-box.quiz-mode video { display: none; }
-  .stage-box.quiz-mode .quiz-stage { display: block; }
-
-  .q-kicker {
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
-    color: var(--muted); letter-spacing: 0.1em; margin-bottom: 8px;
-  }
-  .q-heading { font-size: 22px; font-weight: 700; margin-bottom: 28px; letter-spacing: -0.01em; }
-  .q-item { margin-bottom: 26px; padding-bottom: 24px; border-bottom: 1px solid var(--line-soft); }
-  .q-item:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-  .q-prompt { font-size: 15.5px; font-weight: 600; margin-bottom: 14px; color: var(--ink); }
+  .q-kicker { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 6px; }
+  .q-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; }
+  .q-item { border-top: 1px solid var(--line); padding: 16px 0; }
+  .q-stem { font-size: 15px; font-weight: 700; line-height: 1.55; margin-bottom: 10px; }
+  .q-opts { display: grid; gap: 8px; }
   .q-opt {
-    display: block; width: 100%; text-align: left;
-    padding: 12px 16px; margin-bottom: 8px;
-    border: 1px solid var(--line); border-radius: 4px; background: var(--bg);
-    font-family: inherit; font-size: 14px; font-weight: 500; color: var(--ink);
-    cursor: pointer; transition: border-color 0.14s, background 0.14s;
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+    border: 1px solid var(--line); border-radius: 5px; background: var(--bg);
+    cursor: pointer; font-size: 14px; font-weight: 500; text-align: left; color: var(--ink); transition: border-color .15s, background .15s;
   }
-  .q-opt:hover { border-color: var(--ink); background: var(--surface); }
-  .q-opt.correct { background: #ECF5F2; border-color: var(--ok); color: var(--ok); font-weight: 600; }
-  .q-opt.wrong { background: #FAEEF0; border-color: var(--err); color: var(--err); }
-  .q-exp {
-    display: none; margin-top: 10px; font-size: 13.5px; color: var(--muted);
-    padding: 10px 14px; border-left: 2px solid var(--ink); background: var(--bg);
-  }
+  .q-opt:hover { border-color: #94A3B8; background: var(--surface); }
+  .q-opt.ok { border-color: var(--ok); background: #ECFDF5; color: #065F46; font-weight: 700; }
+  .q-opt.err { border-color: var(--err); background: #FEF2F2; color: #991B1B; }
+  .q-exp { margin-top: 8px; font-size: 13px; color: var(--ink2); line-height: 1.5; display: none; }
 
-  /* Minimal Title & Action Row */
-  .bar {
-    margin-top: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line);
-    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  .meta-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 20px 0 18px; border-bottom: 1px solid var(--line);
   }
-  .unit-title { font-size: 21px; font-weight: 700; letter-spacing: -0.015em; }
-  .actions { display: flex; gap: 8px; align-items: center; }
+  .lesson-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .ctrls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .btn {
-    border: 1px solid var(--line); background: transparent; color: var(--ink);
-    border-radius: 4px; padding: 7px 14px; font-family: inherit;
-    font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.14s;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    padding: 8px 14px; border-radius: 5px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
   }
-  .btn:hover { border-color: var(--ink); background: var(--surface); }
-  .btn.primary { background: var(--ink); border-color: var(--ink); color: #FFF; }
-  .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
-  .btn.done { color: var(--ok); border-color: var(--ok); background: #ECF5F2; }
+  .btn:hover { background: var(--surface); border-color: #CBD5E1; }
+  .btn.primary { background: var(--ink); color: #FFF; border-color: var(--ink); }
+  .btn.primary:hover { background: #1E293B; }
+  .btn.done { border-color: var(--ok); color: #065F46; background: #ECFDF5; }
+  .spd {
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    padding: 8px 10px; border-radius: 5px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
+  }
 
-  /* Chapter Takeaways — pure editorial typography, NO card chrome or colored border stripes */
-  .points-block { margin-top: 22px; }
-  .points-title {
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
-    color: var(--muted); letter-spacing: 0.08em; margin-bottom: 14px;
-  }
-  .points-list { list-style: none; display: grid; gap: 12px; }
-  .points-list li {
-    display: grid; grid-template-columns: 24px 1fr; align-items: baseline;
-    font-size: 14.5px; font-weight: 500; color: #262A30; line-height: 1.6;
-  }
-  .pt-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); }
+  .summary { padding-top: 18px; }
+  .sum-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--ink3); letter-spacing: 0.08em; margin-bottom: 12px; }
+  .sum-list { list-style: none; display: grid; gap: 10px; }
+  .sum-list li { display: flex; gap: 12px; font-size: 14px; line-height: 1.6; color: var(--ink2); }
+  .sum-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: var(--ink3); padding-top: 2px; flex-shrink: 0; }
 
-  /* Right Sidebar — Flat Editorial Index (ZERO card borders, ZERO colored stripes, ZERO pastel badges) */
-  aside { position: sticky; top: 82px; }
-  .sb-hdr {
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
-    color: var(--muted); letter-spacing: 0.08em;
-    padding-bottom: 12px; border-bottom: 1px solid var(--ink);
+  .rail { position: sticky; top: 88px; max-height: calc(100vh - 110px); overflow-y: auto; }
+  .rail-head {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    color: var(--ink3); letter-spacing: 0.08em; padding: 0 0 12px; border-bottom: 1px solid var(--ink);
   }
-  .nav-item {
-    padding: 13px 10px; display: flex; align-items: baseline; gap: 12px;
-    cursor: pointer; border-bottom: 1px solid var(--line-soft);
-    transition: background 0.12s;
+  .item-row {
+    width: 100%; border: none; border-bottom: 1px solid var(--line); background: transparent;
+    padding: 13px 10px; display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: start;
+    cursor: pointer; text-align: left; color: var(--ink); font-family: inherit; transition: background .12s;
   }
-  .nav-item:hover { background: var(--surface-sub); }
-  .nav-item.active { background: var(--surface); }
-  .nav-idx {
-    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
-    color: var(--muted); width: 22px; flex-shrink: 0;
-  }
-  .nav-item.active .nav-idx { color: var(--ink); }
-  .nav-item.done .nav-idx { color: var(--ok); }
-  .nav-name { font-size: 14px; font-weight: 500; color: #363B44; flex: 1; line-height: 1.4; }
-  .nav-item.active .nav-name { font-weight: 700; color: var(--ink); }
-  .nav-meta {
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted);
-    flex-shrink: 0;
+  .item-row:hover { background: var(--surface); }
+  .item-row.active { background: var(--accent-soft); }
+  .item-row.active .it-title { color: var(--accent); font-weight: 700; }
+  .it-idx { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: var(--ink3); padding-top: 2px; }
+  .item-row.active .it-idx { color: var(--accent); font-weight: 700; }
+  .item-row.done .it-idx { color: var(--ok); font-weight: 800; }
+  .it-title { font-size: 14px; font-weight: 500; line-height: 1.4; }
+  .it-tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink3); padding-top: 2px; white-space: nowrap; }
+  .item-row.quiz-row .it-tag { color: var(--accent); font-weight: 700; }
+
+  @media (max-width: 1020px) {
+    .shell { grid-template-columns: 1fr; padding: 18px; }
+    .rail { position: static; max-height: none; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="hdr-left">
-    <div class="logo"><div class="logo-mark">NS</div><span>Oracle NetSuite</span></div>
-    <div class="divider-v"></div>
+<header class="topbar">
+  <div class="brand-row">
+    <div class="brand"><div class="brand-mark">NS</div><span>Oracle NetSuite</span></div>
+    <div class="sep"></div>
     <select id="mod-select" class="mod-select" aria-label="切換課程模組">
-      <option value="M0">Module 0 · 平台基礎</option>
-      <option value="M1">Module 1 · 銷售模組</option>
+      <option value="M0">Module 0 · 平台基礎（8 課）</option>
+      <option value="M1">Module 1 · 銷售管理（10 課）</option>
     </select>
   </div>
-  <div class="prog">
-    <span id="prog-text">0 / 8</span>
+  <div class="prog-wrap">
+    <span id="prog-txt">0 / 10</span>
     <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
   </div>
 </header>
 
-<main>
+<main class="shell">
   <section>
-    <div class="stage-box" id="stage-box">
+    <div class="stage-wrap" id="video-box">
       <video id="player" controls playsinline preload="metadata"></video>
-      <div class="quiz-stage" id="quiz-stage"></div>
     </div>
 
-    <div class="bar">
-      <div class="unit-title" id="unit-title"></div>
-      <div class="actions">
-        <select id="speed" class="btn" title="播放速度">
-          <option value="1">1.0x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option>
-        </select>
-        <button class="btn" id="done-btn">標記完成</button>
-        <button class="btn primary" id="next-btn">下一個 →</button>
+    <div class="quiz-stage" id="quiz-box">
+      <div>
+        <div class="q-kicker" id="q-kicker">CHECKPOINT</div>
+        <div class="q-title" id="q-title">隨堂測驗</div>
+        <div id="q-list"></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="btn primary" id="q-next-btn">繼續下一單元 →</button>
       </div>
     </div>
 
-    <div class="points-block" id="points-block">
-      <div class="points-title">CHAPTER SUMMARY · 本章節重點</div>
-      <ul class="points-list" id="points-list"></ul>
+    <div class="meta-bar" id="meta-bar">
+      <h1 class="lesson-title" id="lesson-title"></h1>
+      <div class="ctrls">
+        <select id="spd" class="spd">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+        <button class="btn" id="btn-done">標記完成</button>
+        <button class="btn primary" id="btn-next">下一個 →</button>
+      </div>
+    </div>
+
+    <div class="summary" id="summary-box">
+      <div class="sum-label">CHAPTER SUMMARY · 本章節重點</div>
+      <ul class="sum-list" id="sum-list"></ul>
     </div>
   </section>
 
-  <aside>
-    <div class="sb-hdr">CURRICULUM · 章節與測驗</div>
-    <div id="nav-list"></div>
+  <aside class="rail">
+    <div class="rail-head">CURRICULUM · 章節與測驗</div>
+    <div id="rail-list"></div>
   </aside>
 </main>
 
 <script>
-const MODULES = {
+const COURSE = {
   M0: {
+    label: 'Module 0 · 平台基礎',
     items: [
-      { type:'video', id:'M0-1', title:'平台核心與彈性模組架構', file:'videos/M0-1_Platform_Core_and_Modules.mp4',
-        points:['業務、倉儲、財務共用單一底層資料庫，並可隨成長彈性擴充製造、採購與專案模組。','訂單成立瞬間各部門即時同步，免除人工跨表彙整。'] },
-      { type:'video', id:'M0-2', title:'單據三層結構、分類維度與過帳心法', file:'videos/M0-2_Record_Structure_and_Posting.mp4',
-        points:['單據統一分為表頭（子公司／部門／類別／地點四大維度）、表身明細與下方頁籤（相關記錄／GL Impact／系統備註）。','估價單、銷售訂單、揀貨包裝屬非過帳（不動總帳）；已出貨、發票、訂金與貸方單才正式過帳。'] },
-      { type:'video', id:'M0-3', title:'貨物狀態公式與物流過帳分水嶺', file:'videos/M0-3_Inventory_States_and_Logistics.mp4',
-        points:['可用庫存 (Available 70) ＝ 現有庫存 (100) − 已承諾保留 (30)，才是業務能接新單的真實數量。','已揀貨與已包裝只追進度不扣帳，標記「已出貨」卡車離倉才正式扣庫存並認列成本，跨倉貨列為在途。'] },
-      { type:'video', id:'M0-4', title:'角色儀表板與主動例外管理', meta:'實境', file:'videos/M0-4_Role_Dashboards_and_Reminders.mp4',
-        points:['依登入角色自動排版首頁與子公司導覽器，業務、倉儲、主管各看所需。','左側提醒方塊主動亮出待核准與異常，從人工翻表轉為主動例外管理。'] },
-      { type:'quiz', id:'M0-Q1', title:'隨堂測驗（一）過帳心法與庫存公式', meta:'測驗',
+      { type:'video', id:'M0-01', title:'平台核心架構、彈性模組與跨部門價值（FAB）', file:'videos/M0-01_Platform_Core_and_FAB.mp4', tag:'',
+        points:['所有部門運作在同一套雲端資料庫上，隨企業成長彈性擴充業務、倉儲、財務、製造、採購與專案模組。','對基層省去重打單與跨表核對；對管理層提供即時毛利、庫存與跨國財務透明度。'] },
+      { type:'video', id:'M0-02', title:'單據三層結構、四大分類維度與過帳心法', file:'videos/M0-02_Record_Structure_and_Posting.mp4', tag:'',
+        points:['所有單據採「表頭（子公司/部門/類別/地點）＋ 表身明細 ＋ 下方頁籤（相關記錄/總帳/系統備註）」三層結構。','估價單、銷售訂單、揀貨與包裝皆非過帳；已出貨、發票、訂金與收退款才會正式過帳影響財報。'] },
+      { type:'video', id:'M0-03', title:'貨物五大狀態公式、物流過帳與批序號管理', file:'videos/M0-03_Inventory_States_and_Logistics.mp4', tag:'',
+        points:['現有（On Hand）− 已承諾（Committed）＝ 可用（Available）；缺貨自動轉入缺貨待補（Backordered）。','已揀貨與已包裝不扣帳，切換「已出貨」才扣庫存並認列成本；批序號與儲位商品出貨強制彈窗防呆。'] },
+      { type:'video', id:'M0-04', title:'角色儀表板、主動例外管理與核准路由', file:'videos/M0-04_Role_Dashboards_and_Approvals.mp4', tag:'實境',
+        points:['依登入角色自動呈現提醒方塊（Reminders）與子公司導覽器，將人工翻表轉為主動例外管理。','透過角色權限隔離與核准路由（Approval Routing），落實職責分離與金額分層簽核。'] },
+      { type:'quiz', id:'M0-Q1', title:'隨堂測驗（一）過帳心法與庫存公式', tag:'測驗',
         questions:[
-          { q:'倉庫現有 100 箱、其中 30 箱已被既有訂單承諾保留，業務最多還能接多少箱新單？',
-            opts:['100 箱（看現有庫存）','70 箱（可用 Available ＝ 100 − 30）','30 箱（看已承諾）'], ans:1,
-            exp:'正確！可用庫存 (Available) ＝ 現有扣除已承諾保留量，才是真正可接新單的數量。' },
-          { q:'下列哪一張單據按下存檔時，屬於「正式過帳交易」會立即影響庫存或總帳？',
-            opts:['估價單與銷售訂單','已揀貨／已包裝狀態的交貨單','狀態切換為「已出貨 (Shipped)」的項目交貨單'], ans:2,
-            exp:'正確！估價單、SO 與揀貨包裝皆為非過帳，直到標記「已出貨」才正式扣庫存並認列成本。' }
-        ] },
-      { type:'video', id:'M0-5', title:'單據稽核軌跡與 OneWorld 跨國合併', meta:'實境', file:'videos/M0-5_Audit_Trail_and_OneWorld.mp4',
-        points:['系統備註完整保留「誰、何時、舊值改為新值」，不可竄改覆蓋。','OneWorld 讓各國子公司依當地幣別與稅制運作，總部隨時一鍵合併報表。'] },
-      { type:'video', id:'M0-6', title:'全域搜尋、Sandbox 辨識與繁中偏好', meta:'UI', file:'videos/M0-6_Navigation_Search_and_Sandbox.mp4',
-        points:['操作前先確認左上角 SANDBOX 標示防誤動正式環境；全域搜尋支援 - / _ / % 萬用字元。','右上角可即時切換登入角色，左下設定值 > 設定偏好可一鍵切換為繁體中文介面。'] },
-      { type:'video', id:'M0-7', title:'標準報表下展 vs Saved Search 查詢', meta:'UI', file:'videos/M0-7_Reports_and_Saved_Search.mp4',
-        points:['標準報表支援穿透下展至原始單據與定時自動排程寄信。','日常動態追蹤待辦或異常清單則使用 Saved Search（已儲存搜尋），可直接推至首頁提醒。'] },
-      { type:'video', id:'M0-8', title:'上線前必守的四大不可逆設定紅線', file:'videos/M0-8_Four_Irreversible_Red_Lines.mp4',
-        points:['項目類型建立即鎖定、交易幣別存過交易即鎖定，建立前務必審慎確認。','已關帳過帳期間禁止補改、多子公司階層需於開帳前定案。'] },
-      { type:'quiz', id:'M0-Q2', title:'隨堂測驗（二）稽核、搜尋與設定紅線', meta:'測驗',
+          { q:'倉庫現有 100 箱，其中 30 箱已承諾給舊訂單，業務最多可安全接多少新單？',
+            opts:['100 箱（全數現有）','70 箱（現有 − 已承諾 ＝ 可用）','30 箱（已承諾數）'], ans:1,
+            exp:'正確！可用庫存 = 現有 (100) − 已承諾 (30) = 70 箱，超過會轉為缺貨待補（Backordered）。' },
+          { q:'下列哪一張單據存檔或標記當下「不會」產生總帳分錄？',
+            opts:['銷售訂單與已揀貨／已包裝','項目交貨標記為「已出貨」','應收發票核准'], ans:0,
+            exp:'正確！估價單、銷售訂單、已揀貨、已包裝與退貨授權皆屬非過帳單據，不動總帳。' }
+        ]},
+      { type:'video', id:'M0-05', title:'資料可追溯性（系統備註）與 OneWorld 跨國合併', file:'videos/M0-05_Audit_Trail_and_OneWorld.mp4', tag:'實境',
+        points:['任何主檔與交易的「系統資訊 > 系統備註」皆不可竄改記錄操作人、時間、欄位、舊值與新值。','OneWorld 架構支援各國子公司獨立稅制與功能幣別，總部即時換算匯率產出合併財報。'] },
+      { type:'video', id:'M0-06', title:'介面導覽防呆：SANDBOX、全域搜尋、捷徑與繁中偏好', file:'videos/M0-06_Navigation_Search_and_Sandbox.mp4', tag:'UI',
+        points:['操作前先看左上角 SANDBOX 標示避免誤動正式環境；全域搜尋支援 -、_、% 萬用字元與類別前綴。','善用最近紀錄、星號捷徑、右上角角色切換，以及左下角「設定偏好」一鍵切換繁體中文。'] },
+      { type:'video', id:'M0-07', title:'標準報表下展 vs Saved Search 動態查詢實戰', file:'videos/M0-07_Reports_and_Saved_Search.mp4', tag:'UI',
+        points:['標準報表適合正式財務與管理彙總，支援穿透下展明細（Drill-down）、多格式匯出與排程寄信。','Saved Search 透過條件（Criteria）與結果（Results）建立即時清單，並可直接推上首頁提醒方塊。'] },
+      { type:'video', id:'M0-08', title:'上線前必守的四大不可逆設定紅線', file:'videos/M0-08_Four_Irreversible_Red_Lines.mp4', tag:'',
+        points:['項目類型、已存交易之幣別、已關帳的過帳期間與多子公司階層一旦定型過帳即不可任意更改。','主檔建檔與開帳前務必落實跨部門確認與雙重覆核，守住系統數據地基。'] },
+      { type:'quiz', id:'M0-Q2', title:'隨堂測驗（二）稽核、搜尋與設定紅線', tag:'測驗',
         questions:[
-          { q:'想建立一份「每天即時變動的待出貨超期訂單清單」並推送到首頁提醒，應該用哪個工具？',
-            opts:['手動匯出 Excel','已儲存搜尋（Saved Search）','修改總帳科目'], ans:1,
-            exp:'正確！Saved Search 專精即時條件篩選與驅動首頁提醒方塊；標準報表則適合財務彙總與排程。' },
-          { q:'要查出是誰把訂單交期從 11/10 改成 11/18，應該點開單據哪個區塊？',
-            opts:['項目明細','系統資訊 > 系統備註 (System Notes)','通訊紀錄'], ans:1,
-            exp:'正確！系統備註自動留存不可竄改的修改人、時間與舊值／新值。' }
-        ] }
+          { q:'想把「超過 3 天尚未出貨的已核准訂單」自動推到首頁提醒方塊，最適合用哪個工具？',
+            opts:['手動匯出 Excel 每天比對','已儲存搜尋（Saved Search）設定條件並掛載首頁提醒','重寫總帳試算表'], ans:1,
+            exp:'正確！Saved Search 專為動態作業清單與即時異常提醒設計，可掛上首頁提醒或自動寄送警示信。' },
+          { q:'下列哪一項設定在建立並產生交易紀錄後「不可直接更改」？',
+            opts:['個人偏好語言設定','項目類型與已存交易之幣別','首頁捷徑列順序'], ans:1,
+            exp:'正確！項目類型建立即永久鎖定，客戶與單據幣別存過交易亦不可修改。' }
+        ]}
     ]
   },
   M1: {
+    label: 'Module 1 · 銷售管理',
     items: [
-      { type:'video', id:'M1-1', title:'宇晨銷售 11 流程全景、圖例與規則', file:'videos/M1-1_Sales_Chain_and_Core_Rules.mp4',
-        points:['2 主檔（PP-01 項目、SA-01 客戶）→ 6 正向流程（SA-02～07）→ 3 售後閉環（SA-08～10）。','流程圖橘色代表 NetSuite 系統操作、灰色代表線下審核決策；報價與訂單皆不動總帳。'] },
-      { type:'video', id:'M1-2', title:'PP-01 項目主檔：7 大類型與 1,000 級定價', meta:'UI', file:'videos/M1-2_PP01_Items_and_Pricing_UI.mp4',
-        points:['涵蓋庫存／組件／序列化／非庫存／服務等 7 大類型；建立不可改，集團共用勾選「包含子公司」。','銷售／定價頁籤支援成本估算類型、最多 1,000 組價格級別、階梯量價與客戶品號對照。'] },
-      { type:'video', id:'M1-3', title:'SA-01 客戶主檔：防重雙審與信用幣別', meta:'UI', file:'videos/M1-3_SA01_Customer_Master_and_Credit_UI.mp4',
-        points:['業務先查系統防重 → 附營業執照與銀行影本申請 → 主管與會計雙審信用額度後由會計建檔。','主要幣別存過交易永久鎖定；支援信用額度暫停／預警，並可依同客戶不同品項指派不同價級。'] },
-      { type:'video', id:'M1-4', title:'SA-02 估價單（研發 BOM）與 SA-03 訂單', meta:'UI', file:'videos/M1-4_SA02_Estimate_and_SA03_Sales_Order_UI.mp4',
-        points:['估價單依業務隔離權限、非標準品分流研發確認 BOM、逾期自動失效，通訊頁籤上傳回簽 PDF。','銷售訂單可由估價單轉換並透過「建立來源」追溯；存檔必核 PO#、各狀態數量與出貨倉。'] },
-      { type:'quiz', id:'M1-Q1', title:'隨堂測驗（一）主檔定價與估價轉單', meta:'測驗',
+      { type:'video', id:'M1-01', title:'銷售管理 11 流程全景、流程圖例與核心規則', file:'videos/M1-01_Sales_Overview_and_Legend.mp4', tag:'',
+        points:['2 主檔（PP-01 項目、SA-01 客戶）→ 6 正向流程（SA-02～07）→ 3 售後閉環（SA-08～10）。','流程圖橘色代表 NetSuite 系統操作、灰色代表線下決策；牢記四層定價與出貨開票解耦規則。'] },
+      { type:'video', id:'M1-02', title:'PP-01 項目主檔：7 大類型、子公司共用、定價與科目對照', file:'videos/M1-02_PP01_Item_Master_and_Pricing.mp4', tag:'UI',
+        points:['四角色泳道：需求單位→主管核准→資訊/採購建檔→會計覆核科目；7 大項目類型建立後永久不可修改。','集團共用選母公司＋包含子公司；設定毛利成本依據、最高 1,000 價格級別、客戶品號與財會科目對照表。'] },
+      { type:'video', id:'M1-03', title:'SA-01 客戶主檔：防重雙審、多聯絡人地址與信用幣別', file:'videos/M1-03_SA01_Customer_Master_and_Credit.mp4', tag:'UI',
+        points:['防重雙審泳道：先查系統→線下申請（附營業執照＋銀行影本）→主管與會計雙審信用額度→會計建檔。','支援多聯絡人、多預設收貨/帳單地址、客戶卡一站式交易查詢、幣別鎖定與同客不同品項價格級別。'] },
+      { type:'video', id:'M1-04', title:'SA-02 估價單流程：非標準品 BOM 協作、預估毛利與留證', file:'videos/M1-04_SA02_Estimate_and_BOM.mp4', tag:'UI',
+        points:['先判斷標準品或非標準品；非標準品須先分流給研發確認規格與物料清單（BOM）再報價。','依業務員隔離權限、超期自動變更為「已失效」、即時檢核預估毛利，並支援通訊頁籤上傳回簽 PDF。'] },
+      { type:'video', id:'M1-05', title:'SA-03 銷售訂單：轉換追溯、五大核對、頁籤與狀態機', file:'videos/M1-05_SA03_Sales_Order_and_Status.mp4', tag:'UI',
+        points:['由估價單一鍵轉換（建立來源追溯）或依定價表直建；存檔前核對 PO#、品項、價格等級/自訂、各狀態數量與出貨倉。','出貨頁籤可外加運費、帳單頁籤幣種存檔鎖定；中途終止未出餘額請用「關閉 Closed」勿用不可逆「取消 Canceled」。'] },
+      { type:'quiz', id:'M1-Q1', title:'隨堂測驗（一）主檔定價、估價與訂單規則', tag:'測驗',
         questions:[
-          { q:'宇晨客戶要求報價「非標準品」時，估價單流程中必須先經過哪個角色確認？',
-            opts:['直接由業務估算成本送出','先分流給研發人員確認規格與 BOM','交給倉儲主管填寫'], ans:1,
-            exp:'正確！SA-02 非標準品必須先交由研發確認規格與 BOM，再計算預估毛利與報價。' },
-          { q:'客戶主檔建立的正確內控流程與紅線是？',
-            opts:['業務直接建檔，交易後可隨時改幣別','先查防重→附執照與銀行影本→主管與會計雙審後由會計建檔，存過交易即鎖幣別','由倉庫人員統一建檔'], ans:1,
-            exp:'正確！SA-01 採雙重審核由會計建檔，且主要幣別存過任何交易即永久鎖定。' }
-        ] },
-      { type:'video', id:'M1-5', title:'SA-04 訂金兩段過帳與 SA-06 批次沖銷', meta:'實境', file:'videos/M1-5_SA04_Deposit_and_SA06_Invoice_Offset.mp4',
-        points:['客戶訂金兩大限制：僅指定單一會計科目、不進應收帳齡表；採「未存資金 → 出納銀行存款」兩段內控。','SA-06 支援「開立銷售訂單發票」批次開票，核准瞬間自動沖銷 10,000 訂金、尾款變 40,000。'] },
-      { type:'video', id:'M1-6', title:'SA-05 交貨（部分/批序號）與 SA-07 收款', meta:'UI', file:'videos/M1-6_SA05_Fulfillment_and_SA07_Payment_Controls.mp4',
-        points:['項目交貨僅「已出貨」正式過帳扣庫存；支援部分出貨，批號／序號／儲位商品強制彈窗防呆。','一步驟收款手續費填「採用的折扣」自動入費用；兩步驟出納先存銀行、會計沖銷零新增總帳。'] },
-      { type:'video', id:'M1-7', title:'SA-08 退貨、SA-09 純折讓與 SA-10 退款', meta:'實境', file:'videos/M1-7_SA08_Return_SA09_Allowance_SA10_Refund.mp4',
-        points:['退貨收貨依品檢勾選「退回入庫?」；由 RMA 建的貸方單不動庫存，單獨建的會直接動庫存！','純折讓務必改選 Sales Allowances；不再後續交易則由未結貸方單執行 SA-10 客戶退款（借 AR／貸銀行）。'] },
-      { type:'video', id:'M1-8', title:'五大銷售核心報表與銷售四大設定紅線', meta:'UI', file:'videos/M1-8_Sales_Reports_and_Governance.mp4',
-        points:['宇晨 5 大標準報表：AR 帳齡、客戶獲利、未結 SO、依客戶銷售摘要、庫存獲利（全支援下展與排程匯出）。','嚴守項目類型、客戶幣別、純折讓改選折讓項目與系統備註留存四大防線。'] },
-      { type:'quiz', id:'M1-Q2', title:'隨堂測驗（二）訂金、退折讓與退款內控', meta:'測驗',
+          { q:'客戶詢價「非標準品」時，SA-02 估價單泳道中必須先經過哪個角色確認規格？',
+            opts:['倉庫人員直接出貨','研發人員確認規格與物料清單（BOM）','出納直接收款'], ans:1,
+            exp:'正確！非標準品必先分流研發確認規格與 BOM 並完成建料，再由業務建立估價單送主管核准。' },
+          { q:'跨國集團多間子公司要共用同一個料號主檔時，PP-01 項目主檔應如何設定？',
+            opts:['每間子公司各建一筆重複料號','選擇母公司並勾選「包含子公司」','改建成非庫存項目'], ans:1,
+            exp:'正確！選母公司並勾選「包含子公司」即可集團共用單一主檔，避免重複料號污染報表。' }
+        ]},
+      { type:'video', id:'M1-06', title:'SA-04 客戶訂金兩段過帳 ＋ SA-06 批次開票與自動沖銷', file:'videos/M1-06_SA04_Deposit_and_SA06_Invoice.mp4', tag:'實境',
+        points:['SA-04 兩大限制（僅單一科目＋不進 AR 帳齡表）；業務先掛「未存資金」→ 出納做「銀行存款」兩段 GL。','SA-06 批次開票立帳（借 AR 50,000 / 貸銷貨收入 50,000），核准瞬間自動沖銷 10,000 訂金。'] },
+      { type:'video', id:'M1-07', title:'SA-05 項目交貨：三段過帳分水嶺、部分出貨與批序號防呆', file:'videos/M1-07_SA05_Item_Fulfillment.mp4', tag:'UI',
+        points:['倉庫人員標記已揀貨／已包裝（皆非過帳），倉庫主管標記「已出貨」才正式過帳扣庫存與認列成本。','支援手動改數量做部分出貨、出貨當下改地址或補運費，以及批號／序號／儲位強制彈窗防呆。'] },
+      { type:'video', id:'M1-08', title:'SA-07 客戶付款雙模式：一步驟手續費 vs 兩步驟職責分離', file:'videos/M1-08_SA07_Customer_Payment_Modes.mp4', tag:'UI',
+        points:['一步驟：會計看未結發票直接收款選銀行，銀行手續費 $100 填「採用的折扣」自動入銀行費用科目。','兩步驟：出納先做銀行存款（借銀行/貸 AR），會計接受付款不重選銀行於「貸方」沖銷（零新增總帳）。'] },
+      { type:'video', id:'M1-09', title:'SA-08 退貨品檢、SA-09 純折讓防雷與 SA-10 客戶退款', file:'videos/M1-09_SA08_Return_SA09_Allowance_SA10_Refund.mp4', tag:'實境',
+        points:['SA-08 退貨收貨勾選「退回入庫」回倉／取消報廢；由 RMA 建的貸方單不動庫存，單獨建的會直接動庫存。','SA-09 純折讓必移除實體料號改選「Sales Allowances」；SA-10 不再後續交易時由未結貸方單執行現金退款。'] },
+      { type:'video', id:'M1-10', title:'五大銷售核心報表實戰與銷售模組四大設定紅線', file:'videos/M1-10_Sales_Reports_and_Governance.mp4', tag:'UI',
+        points:['五大標準報表：AR 帳齡、客戶獲利（下展）、未結 SO、依客戶銷售摘要、庫存獲利（排程寄信＋多格式匯出）。','嚴守項目類型、客戶／訂單幣別、純折讓改選折讓項目與系統備註留存四大銷售防線。'] },
+      { type:'quiz', id:'M1-Q2', title:'隨堂測驗（二）訂金、收款雙模式與退折退內控', tag:'測驗',
         questions:[
-          { q:'關於貸方通知單（Credit Memo）對庫存的影響，下列哪項敘述正確？',
-            opts:['不論怎麼建立都會加回庫存','由退貨授權 (RMA) 建立的貸方單不動庫存；但單獨建立且保留實體料號的貸方單會直接動庫存','永遠不會影響庫存'], ans:1,
-            exp:'正確！這是宇晨 SA-08/SA-09 最關鍵的會計防雷——純折讓單獨開貸方單時務必移除實體料號、改選 Sales Allowances！' },
-          { q:'若客戶確定未來不再交易、須實質退回現金，應使用哪一支流程與會計分錄？',
-            opts:['SA-04 客戶訂金','SA-10 客戶退款（由未結貸方單點退款：借 AR／貸銀行存款）','刪除原發票'], ans:1,
-            exp:'正確！SA-10 經主管核准後由會計從未結貸方通知單執行退款，自動產生借 AR／貸銀行存款分錄。' }
-        ] }
+          { q:'SA-07-2 兩步驟收款中，出納已完成銀行存款後，會計做「接受客戶付款」勾選發票與貸方沖銷會產生幾筆總帳分錄？',
+            opts:['會再重複產生一筆借銀行／貸 AR 分錄','不會產生額外總帳分錄（零新增總帳），分錄追溯至存款','系統會自動刪除銀行存款'], ans:1,
+            exp:'正確！兩步驟模式在出納存款時已完成借銀行／貸 AR，會計沖銷當下不產生額外總帳，避免重複入帳。' },
+          { q:'SA-09 客戶不退貨、僅給 10,000 元純折讓時，從發票建立貸方通知單務必做到哪一步才不會誤動庫存？',
+            opts:['保留原實體料號直接存檔','移除原實體料號，改選「Sales Allowances 銷售折讓」項目','先建一張退貨授權 RMA 再報廢'], ans:1,
+            exp:'正確！純折讓單獨開貸方單時若保留實體料號會造成存貨虛增，務必移除改選 Sales Allowances 項目。' }
+        ]}
     ]
   }
 };
 
-const STORE_KEY = 'ns_v2_done';
-let doneSet = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
 let curMod = 'M0', curIdx = 0;
+const doneSet = new Set(JSON.parse(localStorage.getItem('ns_v3_done') || '[]'));
+const saveDone = () => localStorage.setItem('ns_v3_done', JSON.stringify([...doneSet]));
 
-const modSel = document.getElementById('mod-select');
-const player = document.getElementById('player');
-const stageBox = document.getElementById('stage-box');
-const quizStage = document.getElementById('quiz-stage');
+const $sel = document.getElementById('mod-select');
+const $rail = document.getElementById('rail-list');
+const $player = document.getElementById('player');
+const $vBox = document.getElementById('video-box');
+const $qBox = document.getElementById('quiz-box');
+const $meta = document.getElementById('meta-bar');
+const $sumBox = document.getElementById('summary-box');
 
-function getItems() { return MODULES[curMod].items; }
-
-function renderNav() {
-  const list = document.getElementById('nav-list');
-  const items = getItems();
-  list.innerHTML = '';
-  let doneCount = 0;
-  items.forEach((it, idx) => {
+function renderRail() {
+  const items = COURSE[curMod].items;
+  $rail.innerHTML = items.map((it, idx) => {
     const isDone = doneSet.has(it.id);
-    if (isDone) doneCount++;
-    const row = document.createElement('div');
-    row.className = 'nav-item' + (idx === curIdx ? ' active' : '') + (isDone ? ' done' : '');
-    const code = isDone ? '✓' : (it.type === 'quiz' ? 'Q' : String(idx + 1).padStart(2, '0'));
-    row.innerHTML = `<span class="nav-idx">${code}</span><span class="nav-name">${it.title}</span><span class="nav-meta">${it.meta || ''}</span>`;
-    row.onclick = () => selectItem(idx, true);
-    list.appendChild(row);
-  });
-  document.getElementById('prog-text').textContent = `${doneCount} / ${items.length}`;
-  document.getElementById('prog-fill').style.width = `${(doneCount / items.length) * 100}%`;
-
-  const cur = items[curIdx];
-  const dBtn = document.getElementById('done-btn');
-  if (doneSet.has(cur.id)) { dBtn.classList.add('done'); dBtn.textContent = '✓ 已完成'; }
-  else { dBtn.classList.remove('done'); dBtn.textContent = '標記完成'; }
+    const isAct = idx === curIdx;
+    const num = it.type === 'quiz' ? 'Q' : String(idx + 1).padStart(2, '0');
+    return `<button class="item-row ${isAct?'active':''} ${isDone?'done':''} ${it.type==='quiz'?'quiz-row':''}" onclick="selectItem(${idx})">
+      <span class="it-idx">${isDone ? '✓' : num}</span>
+      <span class="it-title">${it.title}</span>
+      <span class="it-tag">${it.tag || ''}</span>
+    </button>`;
+  }).join('');
+  const modDone = items.filter(it => doneSet.has(it.id)).length;
+  document.getElementById('prog-txt').textContent = `${modDone} / ${items.length}`;
+  document.getElementById('prog-fill').style.width = `${Math.round(modDone / items.length * 100)}%`;
 }
 
-function selectItem(idx, autoplay=false) {
+function selectItem(idx) {
   curIdx = idx;
-  const it = getItems()[idx];
-  document.getElementById('unit-title').textContent = it.title;
-  const ptsBlock = document.getElementById('points-block');
-  const ptsList = document.getElementById('points-list');
+  const items = COURSE[curMod].items;
+  const it = items[idx];
+  renderRail();
 
-  if (it.type === 'quiz') {
-    player.pause();
-    stageBox.classList.add('quiz-mode');
-    ptsBlock.style.display = 'none';
-    quizStage.innerHTML = `<div class="q-kicker">CHECKPOINT QUIZ</div><div class="q-heading">${it.title}</div>`;
-    let answeredCorrect = new Set();
-    it.questions.forEach((qObj, qi) => {
-      const box = document.createElement('div'); box.className = 'q-item';
-      box.innerHTML = `<div class="q-prompt">${qi + 1}. ${qObj.q}</div>`;
-      const exp = document.createElement('div'); exp.className = 'q-exp'; exp.textContent = qObj.exp;
-      qObj.opts.forEach((op, oi) => {
-        const b = document.createElement('button'); b.className = 'q-opt'; b.textContent = op;
-        b.onclick = () => {
-          box.querySelectorAll('.q-opt').forEach(x => x.classList.remove('correct','wrong'));
-          const ok = (oi === qObj.ans);
-          b.classList.add(ok ? 'correct' : 'wrong');
-          exp.style.display = 'block';
-          if (ok) {
-            answeredCorrect.add(qi);
-            if (answeredCorrect.size === it.questions.length) {
-              doneSet.add(it.id); localStorage.setItem(STORE_KEY, JSON.stringify([...doneSet]));
-              renderNav();
-            }
-          }
-        };
-        box.appendChild(b);
-      });
-      box.appendChild(exp);
-      quizStage.appendChild(box);
-    });
+  if (it.type === 'video') {
+    $qBox.style.display = 'none';
+    $vBox.style.display = 'block';
+    $meta.style.display = 'flex';
+    $sumBox.style.display = 'block';
+    $player.src = it.file;
+    $player.poster = `posters/${it.id}.jpg`;
+    $player.playbackRate = parseFloat(document.getElementById('spd').value);
+    document.getElementById('lesson-title').textContent = it.title;
+    document.getElementById('sum-list').innerHTML = it.points.map((p, i) =>
+      `<li><span class="sum-num">0${i+1}</span><span>${p}</span></li>`
+    ).join('');
+    const bd = document.getElementById('btn-done');
+    bd.textContent = doneSet.has(it.id) ? '已完成 ✓' : '標記完成';
+    bd.className = doneSet.has(it.id) ? 'btn done' : 'btn';
+    document.getElementById('btn-next').textContent = idx < items.length - 1 ? '下一個 →' : (curMod === 'M0' ? '進入銷售管理 →' : '回到開頭');
   } else {
-    stageBox.classList.remove('quiz-mode');
-    ptsBlock.style.display = 'block';
-    ptsList.innerHTML = it.points.map((p, i) => `<li><span class="pt-num">0${i+1}</span><span>${p}</span></li>`).join('');
-    player.poster = `posters/${it.id}.jpg`;
-    player.src = it.file;
-    player.playbackRate = parseFloat(document.getElementById('speed').value);
-    if (autoplay) player.play().catch(()=>{});
+    $player.pause();
+    $vBox.style.display = 'none';
+    $meta.style.display = 'none';
+    $sumBox.style.display = 'none';
+    $qBox.style.display = 'flex';
+    document.getElementById('q-kicker').textContent = `${COURSE[curMod].label} · CHECKPOINT`;
+    document.getElementById('q-title').textContent = it.title;
+    document.getElementById('q-list').innerHTML = it.questions.map((q, qi) => `
+      <div class="q-item" id="qi-${qi}">
+        <div class="q-stem">${qi+1}. ${q.q}</div>
+        <div class="q-opts">${q.opts.map((o, oi) =>
+          `<button class="q-opt" onclick="answerQ(${qi},${oi},${q.ans},this)">${o}</button>`
+        ).join('')}</div>
+        <div class="q-exp" id="qexp-${qi}">${q.exp}</div>
+      </div>`).join('');
+    document.getElementById('q-next-btn').textContent = idx < items.length - 1 ? '繼續下一單元 →' : (curMod === 'M0' ? '進入 Module 1 銷售管理 →' : '完成全部課程');
   }
-  renderNav();
 }
 
-modSel.onchange = () => { curMod = modSel.value; selectItem(0, false); };
-document.getElementById('speed').onchange = e => { player.playbackRate = parseFloat(e.target.value); };
-document.getElementById('done-btn').onclick = () => {
-  const id = getItems()[curIdx].id;
-  if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
-  localStorage.setItem(STORE_KEY, JSON.stringify([...doneSet]));
-  renderNav();
-};
-document.getElementById('next-btn').onclick = () => {
-  const items = getItems();
-  if (curIdx < items.length - 1) selectItem(curIdx + 1, true);
-  else if (curMod === 'M0') { curMod = 'M1'; modSel.value = 'M1'; selectItem(0, true); }
-};
-player.onended = () => {
-  doneSet.add(getItems()[curIdx].id);
-  localStorage.setItem(STORE_KEY, JSON.stringify([...doneSet]));
-  renderNav();
-  if (curIdx < getItems().length - 1) selectItem(curIdx + 1, true);
+window.answerQ = function(qi, oi, ans, btn) {
+  const wrap = document.getElementById(`qi-${qi}`);
+  wrap.querySelectorAll('.q-opt').forEach(b => b.classList.remove('ok','err'));
+  btn.classList.add(oi === ans ? 'ok' : 'err');
+  document.getElementById(`qexp-${qi}`).style.display = 'block';
+  const it = COURSE[curMod].items[curIdx];
+  if (document.querySelectorAll('.q-opt.ok').length >= it.questions.length) {
+    doneSet.add(it.id); saveDone(); renderRail();
+  }
 };
 
-selectItem(0, false);
+function goNext() {
+  const items = COURSE[curMod].items;
+  if (curIdx < items.length - 1) selectItem(curIdx + 1);
+  else if (curMod === 'M0') { curMod = 'M1'; $sel.value = 'M1'; selectItem(0); }
+  else selectItem(0);
+}
+
+$sel.addEventListener('change', e => { curMod = e.target.value; selectItem(0); });
+document.getElementById('spd').addEventListener('change', e => { $player.playbackRate = parseFloat(e.target.value); });
+document.getElementById('btn-done').addEventListener('click', () => {
+  const it = COURSE[curMod].items[curIdx];
+  doneSet.has(it.id) ? doneSet.delete(it.id) : doneSet.add(it.id);
+  saveDone(); selectItem(curIdx);
+});
+document.getElementById('btn-next').addEventListener('click', goNext);
+document.getElementById('q-next-btn').addEventListener('click', goNext);
+$player.addEventListener('ended', () => {
+  const it = COURSE[curMod].items[curIdx];
+  doneSet.add(it.id); saveDone(); renderRail();
+});
+
+selectItem(0);
 </script>
 </body>
 </html>

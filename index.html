@@ -196,7 +196,7 @@
     padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); flex-shrink: 0;
   }
   .lesson-title { font-size: var(--text-lg); font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; text-wrap: balance; }
-  .ctrls { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 0; flex-wrap: wrap; }
+  .ctrls { display: flex; align-items: center; gap: var(--space-2); flex-shrink: 1; flex-wrap: wrap; }
   .spd {
     border: 1px solid var(--border-strong); background: var(--surface-card); color: var(--text-primary);
     min-height: var(--btn-md); padding: 0 var(--space-3); border-radius: var(--radius-md);
@@ -404,7 +404,7 @@
     .prog-wrap { width: 100%; }
     .prog-bar { flex: 1; }
     .ctrls { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
-    .ctrls #btn-go-quiz, .ctrls #btn-next { grid-column: 1 / -1; }
+    .ctrls #extra-quiz, .ctrls #btn-go-quiz, .ctrls #btn-next { grid-column: 1 / -1; }
     .results-wrap { padding: var(--space-6) var(--space-4) var(--space-12); }
     .res-head h1 { font-size: var(--text-xl); }
     .res-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
@@ -449,6 +449,7 @@
     .results-wrap { padding: 0; max-width: none; }
     .kpi-card, .res-table-card { box-shadow: none; border-color: var(--border-strong); }
   }
+#prompt{width:100%;font-size:15px;font-weight:600;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -465,8 +466,8 @@
   </div>
   <div class="top-right">
     <select id="mod-select" class="mod-select" aria-label="切換課程模組">
-      <option value="OV">模組一 · 銷售循環總覽（2 課・6:36）</option>
-      <option value="SC">模組二 · 銷售循環流程（11 課・34:37）</option>
+      <option value="OV">模組一 · 銷售循環總覽（2 課・7:22）</option>
+      <option value="SC">模組二 · 銷售循環流程（11 課・38:50）</option>
     </select>
     <div class="prog-wrap" id="top-prog">
       <span id="prog-txt">0 / 13</span>
@@ -482,7 +483,7 @@
       <video id="player" controls playsinline preload="metadata"></video>
     </div>
 
-    <div class="meta-bar">
+    <div id="prompt" style="padding-top:12px"></div><div class="meta-bar">
       <div class="lesson-heading">
         <span class="lesson-code" id="lesson-code">OV-01</span>
         <h1 class="lesson-title" id="lesson-title"></h1>
@@ -605,70 +606,224 @@
 
 <script>
 const COURSE = {
-  OV: {
-    label: '模組一 · 銷售循環總覽',
-    items: [
-      { id:'OV-01', title:'ERP 系統說明（銷售循環）', dur:'2:22',
-        file:'videos/01_overview/OV-01_ERP_System_Overview.mp4',
-        poster:'posters/01_overview/OV-01_ERP_System_Overview.jpg',
-        points:['從跨部門情境出發，一次看懂銷售循環在 NetSuite 單一資料庫中的串聯方式。','掌握標準泳道圖閱讀規則：橘黃色方塊為系統操作、灰色方塊為線下／手動作業。'] },
-      { id:'OV-02', title:'操作總覽（銷售循環）', dur:'4:15',
-        file:'videos/01_overview/OV-02_Sales_Cycle_Operations_Overview.mp4',
-        poster:'posters/01_overview/OV-02_Sales_Cycle_Operations_Overview.jpg',
-        points:['熟悉 Sandbox 環境識別、上方主選單路徑、全域搜尋、星號捷徑與最近紀錄。','理解估價單 → 銷售訂單 → 交貨 → 發票之間的單據轉換與「建立來源」追溯邏輯。'] }
+  "OV": {
+    "label": "模組一 · 銷售循環總覽",
+    "items": [
+      {
+        "id": "OV-01",
+        "title": "ERP 系統說明",
+        "dur": "02:44",
+        "file": "dec31/OV-01-separated.mp4",
+        "poster": "dec31/OV-01.jpg",
+        "points": [
+          "從跨部門情境出發，一次看懂銷售循環在 NetSuite 單一資料庫中的串聯方式。",
+          "掌握標準泳道圖閱讀規則：橘黃色方塊為系統操作、灰色方塊為線下／手動作業。"
+        ],
+        "quizIds": [],
+        "question": "訂單已核准，能直接答覆客戶已出貨嗎？"
+      },
+      {
+        "id": "OV-02",
+        "title": "操作總覽（銷售循環）",
+        "dur": "04:38",
+        "file": "dec31/OV-02.mp4",
+        "poster": "dec31/OV-02.jpg",
+        "points": [
+          "熟悉 Sandbox 環境識別、上方主選單路徑、全域搜尋、星號捷徑與最近紀錄。",
+          "理解估價單 → 銷售訂單 → 交貨 → 發票之間的單據轉換與「建立來源」追溯邏輯。"
+        ],
+        "quizIds": [],
+        "question": "倉庫收到兩張估價單，該依哪一張備貨？"
+      }
     ]
   },
-  SC: {
-    label: '模組二 · 銷售循環流程',
-    items: [
-      { id:'PP-01', title:'項目主檔', dur:'3:10', quizId:'pp01',
-        file:'videos/02_sales_cycle/PP-01_Item_Master.mp4',
-        poster:'posters/02_sales_cycle/PP-01_Item_Master.jpg',
-        points:['辨識庫存項目、組件與非庫存項目等類型差異，建檔後類型不可隨意變更。','練習跨公司勾選「包含子公司」、維護基本價格級別與會計科目對照。'] },
-      { id:'SA-01', title:'客戶主檔', dur:'3:07', quizId:'sa01',
-        file:'videos/02_sales_cycle/SA-01_Customer_Master.mp4',
-        poster:'posters/02_sales_cycle/SA-01_Customer_Master.jpg',
-        points:['建立新客戶前務必先用全域搜尋查重複，並完成主管與財務雙重審核。','正確設定主要幣別、付款條件、價格級別與信用額度管控欄位。'] },
-      { id:'SA-02', title:'估價單', dur:'3:06', quizId:'sa02',
-        file:'videos/02_sales_cycle/SA-02_Estimate.mp4',
-        poster:'posters/02_sales_cycle/SA-02_Estimate.jpg',
-        points:['區分標準品直接報價與非標準品研發確認規格／BOM 流程。','檢核預期結案日期與預估毛利率門檻，核准簽回後直接轉換銷售訂單。'] },
-      { id:'SA-03', title:'銷售訂單', dur:'3:13', quizId:'sa03',
-        file:'videos/02_sales_cycle/SA-03_Sales_Order.mp4',
-        poster:'posters/02_sales_cycle/SA-03_Sales_Order.jpg',
-        points:['依客戶採購單建立訂單並填寫 PO 編號，利於後續追蹤與核對。','主管審核時比對數量與費率差異，並依付款條件決定先建立訂金或安排交貨。'] },
-      { id:'SA-04', title:'客戶訂金', dur:'3:09', quizId:'sa04',
-        file:'videos/02_sales_cycle/SA-04_Customer_Deposit.mp4',
-        poster:'posters/02_sales_cycle/SA-04_Customer_Deposit.jpg',
-        points:['計算訂金比例與金額，資金未存銀行前先選擇「未存資金」。','由財務執行「交易 › 銀行 › 存款」，勾選對應訂金並存入指定銀行帳戶。'] },
-      { id:'SA-05', title:'項目交貨', dur:'3:10', quizId:'sa05',
-        file:'videos/02_sales_cycle/SA-05_Item_Fulfillment.mp4',
-        poster:'posters/02_sales_cycle/SA-05_Item_Fulfillment.jpg',
-        points:['從銷售訂單發起交貨，部分出貨時手動調整本次出貨數量與出貨地點。','掌握三段狀態分水嶺：已揀貨／已包裝不扣帳，切換「已出貨」才正式過帳扣庫存。'] },
-      { id:'SA-06', title:'應收帳款發票', dur:'3:07', quizId:'sa06',
-        file:'videos/02_sales_cycle/SA-06_Invoice.mp4',
-        poster:'posters/02_sales_cycle/SA-06_Invoice.jpg',
-        points:['透過「開立銷售訂單發票」批次篩選客戶與訂單編號並送出開票。','在「相關記錄」頁籤確認預收訂金自動沖銷金額，算出客戶實際到期應付餘額。'] },
-      { id:'SA-07', title:'客戶付款', dur:'3:10', quizId:'sa07',
-        file:'videos/02_sales_cycle/SA-07_Customer_Payment.mp4',
-        poster:'posters/02_sales_cycle/SA-07_Customer_Payment.jpg',
-        points:['選擇客戶與實際銀行帳戶，勾選欲沖銷的發票並核對總金額。','銀行手續費填入「採用的折扣」，確保折扣加實收金額完整沖銷應付餘額。'] },
-      { id:'SA-08', title:'銷售退貨', dur:'3:09', quizId:'sa08',
-        file:'videos/02_sales_cycle/SA-08_Return_Authorization.mp4',
-        poster:'posters/02_sales_cycle/SA-08_Return_Authorization.jpg',
-        points:['實體退貨先由銷售從訂單建立退貨授權（RMA）並調整實際退回數量。','倉儲項目收貨時判斷是否勾選「重新入庫」；故障不可再賣須取消勾選以核銷費用。'] },
-      { id:'SA-09', title:'銷售折讓', dur:'3:06', quizId:'sa08',
-        file:'videos/02_sales_cycle/SA-09_Sales_Allowance.mp4',
-        poster:'posters/02_sales_cycle/SA-09_Sales_Allowance.jpg',
-        points:['客戶不退貨僅協議折讓時，直接從發票建立貸方通知單減少應收帳款。','務必移除原實體商品明細，改選「銷售折讓」項目以免誤動倉庫庫存。'] },
-      { id:'SA-10', title:'客戶退款', dur:'3:10', quizId:'sa10',
-        file:'videos/02_sales_cycle/SA-10_Customer_Refund.mp4',
-        poster:'posters/02_sales_cycle/SA-10_Customer_Refund.jpg',
-        points:['主管審核退款明細時務必核對金額與系統貸方通知單一致。','由貸方通知單執行退款，同時完成「沖銷」勾選與「退款方式」設定。'] }
+  "SC": {
+    "label": "模組二 · 銷售循環流程",
+    "items": [
+      {
+        "id": "PP-01",
+        "title": "項目主檔",
+        "dur": "03:33",
+        "quizId": "pp01",
+        "file": "dec31/PP-01.mp4",
+        "poster": "dec31/PP-01.jpg",
+        "points": [
+          "辨識庫存項目、組件與非庫存項目等類型差異，建檔後類型不可隨意變更。",
+          "練習跨公司勾選「包含子公司」、維護基本價格級別與會計科目對照。"
+        ],
+        "quizIds": [
+          "pp01"
+        ],
+        "question": "零件和保養服務，哪一項要盤點？"
+      },
+      {
+        "id": "SA-01",
+        "title": "客戶主檔",
+        "dur": "03:31",
+        "quizId": "sa01",
+        "file": "dec31/SA-01.mp4",
+        "poster": "dec31/SA-01.jpg",
+        "points": [
+          "建立新客戶前務必先用全域搜尋查重複，並完成主管與財務雙重審核。",
+          "正確設定主要幣別、付款條件、價格級別與信用額度管控欄位。"
+        ],
+        "quizIds": [
+          "sa01"
+        ],
+        "question": "窗口換了，原來的欠款還查得到嗎？"
+      },
+      {
+        "id": "SA-02",
+        "title": "估價單",
+        "dur": "03:30",
+        "quizId": "sa02",
+        "file": "dec31/SA-02.mp4",
+        "poster": "dec31/SA-02.jpg",
+        "points": [
+          "區分標準品直接報價與非標準品研發確認規格／BOM 流程。",
+          "檢核預期結案日期與預估毛利率門檻，核准簽回後直接轉換銷售訂單。"
+        ],
+        "quizIds": [
+          "sa02"
+        ],
+        "question": "售價五千、成本四千八，還有多少議價空間？"
+      },
+      {
+        "id": "SA-03",
+        "title": "銷售訂單",
+        "dur": "03:36",
+        "quizId": "sa03",
+        "file": "dec31/SA-03.mp4",
+        "poster": "dec31/SA-03.jpg",
+        "points": [
+          "依客戶採購單建立訂單並填寫 PO 編號，利於後續追蹤與核對。",
+          "主管審核時比對數量與費率差異，並依付款條件決定先建立訂金或安排交貨。"
+        ],
+        "quizIds": [
+          "sa03"
+        ],
+        "question": "採購單寫十台，訂單卻是百台，誰會最先受影響？"
+      },
+      {
+        "id": "SA-04",
+        "title": "客戶訂金",
+        "dur": "03:32",
+        "quizId": "sa04",
+        "file": "dec31/SA-04.mp4",
+        "poster": "dec31/SA-04.jpg",
+        "points": [
+          "計算訂金比例與金額，資金未存銀行前先選擇「未存資金」。",
+          "由財務執行「交易 › 銀行 › 存款」，勾選對應訂金並存入指定銀行帳戶。",
+          "測驗採另一筆交易，請依題目所附單據作答。"
+        ],
+        "quizIds": [
+          "sa04"
+        ],
+        "question": "未存資金轉到銀行，為何不能再收一次？"
+      },
+      {
+        "id": "SA-05",
+        "title": "項目交貨",
+        "dur": "03:34",
+        "quizId": "sa05",
+        "file": "dec31/SA-05.mp4",
+        "poster": "dec31/SA-05.jpg",
+        "points": [
+          "從銷售訂單發起交貨，部分出貨時手動調整本次出貨數量與出貨地點。",
+          "掌握三段狀態分水嶺：已揀貨／已包裝不扣帳，切換「已出貨」才正式過帳扣庫存。"
+        ],
+        "quizIds": [
+          "sa05"
+        ],
+        "question": "箱子還在月台，系統怎麼已經扣庫存了？"
+      },
+      {
+        "id": "SA-06",
+        "title": "應收帳款發票",
+        "dur": "03:30",
+        "quizId": "sa06",
+        "file": "dec31/SA-06.mp4",
+        "poster": "dec31/SA-06.jpg",
+        "points": [
+          "透過「開立銷售訂單發票」批次篩選客戶與訂單編號並送出開票。",
+          "在「相關記錄」頁籤確認預收訂金自動沖銷金額，算出客戶實際到期應付餘額。",
+          "測驗採另一筆交易，請依題目所附單據作答。"
+        ],
+        "quizIds": [
+          "sa06"
+        ],
+        "question": "發票五萬，客戶今天還要匯多少？"
+      },
+      {
+        "id": "SA-07",
+        "title": "客戶付款",
+        "dur": "03:33",
+        "quizId": "sa07",
+        "file": "dec31/SA-07.mp4",
+        "poster": "dec31/SA-07.jpg",
+        "points": [
+          "選擇客戶與實際銀行帳戶，勾選欲沖銷的發票並核對總金額。",
+          "依本例核對銀行通知、手續費與實收金額。實務請依公司核准的費用處理方式沖帳。",
+          "測驗採另一筆交易，請依題目所附單據作答。"
+        ],
+        "quizIds": [
+          "sa07"
+        ],
+        "question": "實收比匯款少，先查哪張憑證？"
+      },
+      {
+        "id": "SA-08",
+        "title": "銷售退貨",
+        "dur": "03:30",
+        "quizId": "sa08",
+        "file": "dec31/SA-08.mp4",
+        "poster": "dec31/SA-08.jpg",
+        "points": [
+          "實體退貨先由銷售從訂單建立退貨授權（RMA）並調整實際退回數量。",
+          "倉儲項目收貨時判斷是否勾選「重新入庫」；故障不可再賣須取消勾選以核銷費用。",
+          "測驗採另一筆交易，請依題目所附單據作答。"
+        ],
+        "quizIds": [
+          "sa08"
+        ],
+        "question": "授權退十台，今天只到三台，這次收幾台？"
+      },
+      {
+        "id": "SA-09",
+        "title": "銷售折讓",
+        "dur": "03:29",
+        "quizId": "sa08",
+        "file": "dec31/SA-09.mp4",
+        "poster": "dec31/SA-09.jpg",
+        "points": [
+          "客戶不退貨僅協議折讓時，直接從發票建立貸方通知單減少應收帳款。",
+          "務必移除原實體商品明細，改選「銷售折讓」項目以免誤動倉庫庫存。"
+        ],
+        "quizIds": [
+          "sa08"
+        ],
+        "question": "客戶保留商品，為何倉庫多了十台？"
+      },
+      {
+        "id": "SA-10",
+        "title": "客戶退款",
+        "dur": "03:33",
+        "quizId": "sa10",
+        "file": "dec31/SA-10.mp4",
+        "poster": "dec31/SA-10.jpg",
+        "points": [
+          "主管審核退款明細時務必核對金額與系統貸方通知單一致。",
+          "由貸方通知單執行退款，同時完成「沖銷」勾選與「退款方式」設定。",
+          "測驗採另一筆交易，請依題目所附單據作答。"
+        ],
+        "quizIds": [
+          "sa10"
+        ],
+        "question": "貸方通知單已開，能通知客戶錢已匯出嗎？"
+      }
     ]
   }
 };
-
 const QUIZ_META = [
   { id:'pp01', code:'PP-01',     title:'商品主檔',   desc:'選項目類型，填名稱、價格和科目',       steps:4, mod:'SC', videoId:'PP-01' },
   { id:'sa01', code:'SA-01',     title:'客戶主檔',   desc:'先查重複，再建立客戶',                 steps:3, mod:'SC', videoId:'SA-01' },
@@ -692,8 +847,8 @@ let quizLoaded = false;
 let quizReady = false;
 let pendingQuizId = null;
 
-const doneSet = new Set(JSON.parse(localStorage.getItem('ns_v4_done') || '[]'));
-const saveDone = () => localStorage.setItem('ns_v4_done', JSON.stringify([...doneSet]));
+const doneSet = new Set(JSON.parse(localStorage.getItem('ns_dec31_done') || '[]'));
+const saveDone = () => localStorage.setItem('ns_dec31_done', JSON.stringify([...doneSet]));
 
 let quizScores = {};
 let quizDetails = {};
@@ -736,14 +891,10 @@ function renderRail() {
     const isDone = doneSet.has(it.id);
     const isAct = idx === curIdx;
     let qBadge = '';
-    if (it.quizId) {
-      const r = quizScores[it.quizId];
-      if (r) {
-        const cls = r[0] === r[1] ? 'ok' : 'pt';
-        qBadge = `<span class="it-qbadge ${cls}">${r[0] === r[1] ? '測驗 ✓' : `${r[0]}/${r[1]}`}</span>`;
-      } else {
-        qBadge = `<span class="it-qbadge">實操</span>`;
-      }
+    if (it.quizIds.some(id => quizScores[id])) {
+      const scores = it.quizIds.map(id => quizScores[id]).filter(Boolean);
+      const perfect = scores.length === it.quizIds.length && scores.every(r => r[0] === r[1]);
+      qBadge = `<span class="it-qbadge ${perfect?'ok':scores.length?'pt':''}">${perfect?'測驗 ✓':scores.length?scores.length+'/'+it.quizIds.length+' 已做':''}</span>`;
     }
     return `<button type="button" class="item-row ${isAct?'active':''} ${isDone?'done':''}" onclick="selectLesson(${idx})">
       <span class="it-idx">${isDone ? '✓' : String(idx + 1).padStart(2, '0')}</span>
@@ -762,6 +913,7 @@ function selectLesson(idx) {
 
   $player.src = it.file;
   $player.poster = it.poster;
+  document.getElementById('prompt').textContent = it.question;
   $player.playbackRate = parseFloat(document.getElementById('spd').value);
   document.getElementById('lesson-code').textContent = it.id;
   document.getElementById('lesson-title').textContent = it.title;
@@ -770,15 +922,16 @@ function selectLesson(idx) {
   ).join('');
 
   const qBtn = document.getElementById('btn-go-quiz');
-  if (it.quizId) {
-    const qMeta = QUIZ_META.find(q => q.id === it.quizId);
-    const r = quizScores[it.quizId];
-    qBtn.hidden = false;
-    qBtn.textContent = r ? `重做 ${qMeta.code} 測驗（${r[0]}/${r[1]}）` : `前往 ${qMeta.code} 實操測驗 →`;
-    qBtn.onclick = () => openQuiz(it.quizId);
-  } else {
-    qBtn.hidden = true;
-  }
+  document.getElementById('extra-quiz')?.remove();
+  qBtn.hidden = !it.quizIds.length;
+  it.quizIds.forEach((id, i) => {
+    const btn = i ? qBtn.cloneNode(false) : qBtn;
+    if (i) {btn.id = 'extra-quiz'; qBtn.after(btn);}
+    const q = QUIZ_META.find(m => m.id === id);
+    const r = quizScores[id];
+    btn.textContent = `${q.code} ${q.title} ${r?'重做 '+r[0]+'/'+r[1]:'測驗 →'}`;
+    btn.onclick = () => openQuiz(id);
+  });
 
   const bd = document.getElementById('btn-done');
   bd.textContent = doneSet.has(it.id) ? '已完成 ✓' : '標記完成';
